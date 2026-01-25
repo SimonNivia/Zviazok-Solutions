@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zviazok Solutions — Technology that connects</title>
+
+  <meta name="description" content="Consultora de software, cloud y DevOps. Conectamos sistemas y creamos soluciones tecnológicas escalables." />
+  <meta name="author" content="Zviazok Solutions" />
+
+  <style>
+    :root{
+      --bg:#070A12;
+      --panel:#0D1224;
+      --muted:#9AA4B2;
+      --text:#EAF0FF;
+      --line:rgba(255,255,255,.10);
+      --yellow:#FFD400;
+      --blue:#2EA7FF;
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 600px at 20% 20%, rgba(46,167,255,.16), transparent 60%),
+        radial-gradient(900px 600px at 80% 30%, rgba(255,212,0,.14), transparent 55%),
+        linear-gradient(180deg, var(--bg), #050714);
+      color:var(--text);
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* NAV */
+    .nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 0;
+      position:sticky;
+      top:0;
+      backdrop-filter: blur(10px);
+      background: rgba(7,10,18,.6);
+      border-bottom:1px solid var(--line);
+      z-index:10;
+    }
+
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:40px;height:40px;
+      border-radius:14px;
+      display:grid;place-items:center;
+      font-weight:800;
+      background: linear-gradient(135deg, rgba(46,167,255,.25), rgba(255,212,0,.25));
+      border:1px solid var(--line);
+    }
+
+    .brand h1{margin:0;font-size:15px;letter-spacing:.12em}
+    .brand small{color:var(--muted);font-size:12px}
+
+    .menu{display:flex;gap:16px}
+    .menu a{color:var(--muted);font-size:13px}
+    .menu a:hover{color:var(--text)}
+
+    .btn{
+      padding:12px 16px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      font-weight:700;
+    }
+
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(46,167,255,.22), rgba(255,212,0,.18));
+      border-color: rgba(255,255,255,.18);
+    }
+
+    /* HERO */
+    .hero{
+      padding:64px 0;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:28px;
+    }
+
+    h2{margin:0 0 12px;font-size:22px}
+
+    .headline{
+      font-size:44px;
+      line-height:1.1;
+      margin:0 0 16px;
+    }
+
+    .sub{
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.6;
+      margin:0 0 20px;
+    }
+
+    .tags{display:flex;gap:10px;flex-wrap:wrap}
+    .tag{
+      font-size:12px;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+
+    .card{
+      background: rgba(13,18,36,.72);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:20px;
+    }
+
+    /* SERVICES */
+    .section{padding:36px 0}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+    }
+
+    .service h3{
+      margin:0 0 8px;
+      font-size:16px;
+    }
+
+    .service p{
+      margin:0;
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    ul{
+      margin:10px 0 0;
+      padding-left:18px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    li{margin:6px 0}
+
+    /* PROCESS */
+    .steps{
+      display:grid;
+      grid-template-columns: repeat(4,1fr);
+      gap:16px;
+    }
+
+    /* FOOTER */
+    footer{
+      margin-top:48px;
+      padding:28px 0;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:12px;
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr}
+      .menu{display:none}
+      .headline{font-size:36px}
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div>
+        <h1>ZVIAZOK SOLUTIONS</h1>
+        <small>Technology that connects</small>
+      </div>
+    </div>
+    <div class="menu">
+      <a href="#services">Servicios</a>
+      <a href="#process">Proceso</a>
+      <a href="#about">Sobre</a>
+      <a href="#contact">Contacto</a>
+    </div>
+    <a class="btn primary" href="#contact">Contactar</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <h2 class="headline">
+        Conectamos sistemas.<br>
+        Construimos soluciones.
+      </h2>
+
+      <p class="sub">
+        Somos una consultora de <strong>software, cloud y DevOps</strong>.
+        Diseñamos e integramos tecnología de forma segura, escalable y alineada al negocio.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Software & Integraciones</span>
+        <span class="tag">Cloud Architecture</span>
+        <span class="tag">DevOps & CI/CD</span>
+        <span class="tag">Infrastructure as Code</span>
+        <span class="tag">Observabilidad</span>
+      </div>
+
+      <div class="cta">
+        <a class="btn primary" href="https://wa.me/5493764236493" target="_blank">WhatsApp</a>
+        <a class="btn" href="mailto:zviazoksolutions@gmail.com">Email</a>
+        <a class="btn" href="#services">Ver servicios</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Enfoque</h2>
+      <p class="sub">
+        Diseñamos soluciones técnicas que funcionan hoy y escalan mañana,
+        con foco en estabilidad, seguridad y costos controlados.
+      </p>
+      <ul>
+        <li>Arquitecturas escalables</li>
+        <li>Automatización real</li>
+        <li>Infraestructura confiable</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <h2>Servicios</h2>
+
+    <div class="grid">
+      <div class="card service">
+        <h3>Software & Integraciones</h3>
+        <p>Conectamos sistemas y APIs para que tu ecosistema funcione como uno solo.</p>
+        <ul>
+          <li>Integraciones entre sistemas</li>
+          <li>APIs seguras</li>
+          <li>Automatización de procesos</li>
+        </ul>
+      </div>
+
+      <div class="card service">
+        <h3>Cloud Architecture</h3>
+        <p>Arquitecturas cloud sólidas, seguras y optimizadas.</p>
+        <ul>
+          <li>AWS & entornos cloud</li>
+          <li>Alta disponibilidad</li>
+          <li>Optimización de costos</li>
+        </ul>
+      </div>
+
+      <div class="card service">
+        <h3>DevOps & CI/CD</h3>
+        <p>Automatizamos despliegues para velocidad con control.</p>
+        <ul>
+          <li>Pipelines CI/CD</li>
+          <li>Observabilidad</li>
+          <li>Entornos confiables</li>
+        </ul>
+      </div>
+
+      <div class="card service">
+        <h3>Infrastructure as Code</h3>
+        <p>Infraestructura versionada, documentada y reproducible.</p>
+        <ul>
+          <li>Terraform</li>
+          <li>Menos errores manuales</li>
+          <li>Ambientes consistentes</li>
+        </ul>
+      </div>
+
+      <div class="card service">
+        <h3>Consultoría Tecnológica</h3>
+        <p>Acompañamos decisiones técnicas con criterio y experiencia.</p>
+        <ul>
+          <li>Auditorías</li>
+          <li>Mejores prácticas</li>
+          <li>Soporte a equipos</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="section">
+    <h2>Cómo trabajamos</h2>
+    <div class="steps">
+      <div class="card">1️⃣ Análisis & diagnóstico</div>
+      <div class="card">2️⃣ Diseño de solución</div>
+      <div class="card">3️⃣ Implementación</div>
+      <div class="card">4️⃣ Optimización continua</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <h2>Sobre Zviazok</h2>
+    <div class="card">
+      <p class="sub">
+        <strong>Zviazok</strong> significa <strong>conexión</strong>.
+        Nuestro objetivo es ser el puente entre la necesidad del negocio
+        y la ejecución técnica.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h2>Contacto</h2>
+    <div class="card">
+      <p class="sub">
+        Contanos qué necesitás y te respondemos con una propuesta clara.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://wa.me/5493764236493" target="_blank">
+          Escribir por WhatsApp
+        </a>
+        <a class="btn" href="mailto:zviazoksolutions@gmail.com">
+          Enviar email
+        </a>
+      </div>
+      <p style="margin-top:14px;font-size:12px;color:var(--muted)">
+        Buenos Aires, Argentina · Atención remota
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div>© <span id="year"></span> Zviazok Solutions</div>
+    <div>Software · Cloud · DevOps</div>
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
