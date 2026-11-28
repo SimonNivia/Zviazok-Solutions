@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-  <title>Zviazok Solutions | Cloud, DevOps, IA y Automatización</title>
-  <meta name="description" content="Consultora de cloud, DevOps, IA y automatización: migración y modernización, AWS para SAP y VMware, ciberseguridad, FinOps, IA agéntica, chatbots, conciliación financiera y robótica de servicio." />
+  <title>Zviazok Solutions | Desarrollo de Software, Cloud, DevOps e IA</title>
+  <meta name="description" content="Desarrollo de software a medida, apps y APIs, cloud, DevOps, IA y automatización: migración y modernización, AWS para SAP y VMware, ciberseguridad, FinOps, IA agéntica, chatbots, conciliación financiera y robótica de servicio." />
   <meta name="author" content="Zviazok Solutions" />
   <meta name="theme-color" content="#06102A" />
   <!-- TODO: reemplazar por el dominio definitivo -->
@@ -35,7 +35,7 @@
     "logo": "https://zviazok.com/assets/logo.jpg",
     "email": "zviazoksolutions@gmail.com",
     "areaServed": ["AR", "Latinoamérica"],
-    "knowsAbout": ["AWS", "Migración a la nube", "DevOps", "Terraform", "CI/CD", "Observabilidad", "FinOps", "IA agéntica", "Automatización inteligente", "Automatización financiera", "Conciliación financiera", "Robótica de servicio", "SAP en AWS", "VMware en AWS", "Ciberseguridad", "Chatbots", "Asistentes virtuales"]
+    "knowsAbout": ["Desarrollo de software a medida", "Apps móviles", "APIs", "QA automatizado", "AWS", "Migración a la nube", "DevOps", "Terraform", "CI/CD", "Observabilidad", "FinOps", "IA agéntica", "Automatización inteligente", "Automatización financiera", "Conciliación financiera", "Robótica de servicio", "SAP en AWS", "VMware en AWS", "Ciberseguridad", "Chatbots", "Asistentes virtuales"]
   }
   </script>
 
@@ -142,7 +142,7 @@
     .btn.primary{
       position:relative; overflow:hidden;
       background:linear-gradient(100deg, #2EA7FF 0%, #8FD0FF 45%, #FFE47A 75%, #FFD400 100%); background-size:160% 100%; background-position:0 0;
-      color:#04121F; border-color:transparent; font-weight:700;
+      color:#04121F; border:none; background-origin:border-box; font-weight:700;
       box-shadow:0 8px 28px rgba(46,167,255,.3), 0 0 0 1px rgba(255,255,255,.08) inset;
       transition:background-position .5s ease, transform .15s ease, box-shadow .3s ease;
     }
@@ -329,7 +329,7 @@
     .console .c3{bottom:10px; left:10px; border-right:none; border-top:none; border-radius:0 0 0 6px}
     .console .c4{bottom:10px; right:10px; border-left:none; border-top:none; border-radius:0 0 6px 0}
 
-    .rail{padding:34px 18px 24px; border-right:1px solid var(--line2); background:rgba(3,8,23,.35); display:flex; flex-direction:column; gap:10px}
+    .rail{padding:34px 18px 24px; gap:6px; border-right:1px solid var(--line2); background:rgba(3,8,23,.35); display:flex; flex-direction:column; gap:10px}
     .rail-label{font:11px var(--mono); letter-spacing:.18em; color:rgba(234,240,255,.45); margin:0 8px 6px}
     .tab{
       position:relative; text-align:left; width:100%; cursor:pointer; overflow:hidden;
@@ -338,7 +338,7 @@
     }
     .tab:hover{background:rgba(255,255,255,.04)}
     .tab .num{font:700 12px var(--mono); color:rgba(234,240,255,.4); letter-spacing:.1em}
-    .tab .name{display:block; margin-top:6px; font-size:17px; font-weight:700; line-height:1.25}
+    .tab .name{display:block; margin-top:6px; font-size:16px; font-weight:700; line-height:1.25}
     .tab .meta{display:block; margin-top:4px; font-size:12px; color:var(--muted)}
     .tab .bar{position:absolute; left:16px; right:16px; bottom:8px; height:2px; background:rgba(255,255,255,.06); border-radius:2px; overflow:hidden; opacity:0}
     .tab .bar i{display:block; height:100%; width:0; background:var(--brand-grad)}
@@ -489,6 +489,92 @@
     @media (max-width: 980px){ .contact{grid-template-columns:1fr} }
     @media (max-width: 640px){ .form .row{grid-template-columns:1fr} .contact .left, .contact .right{padding:24px 18px} }
 
+
+    /* ===== Franja de tecnologías ===== */
+    .marquee{position:relative; overflow:hidden; border-block:1px solid var(--line2); background:rgba(3,8,23,.6); padding:22px 0;
+      -webkit-mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)}
+    .marquee-track{display:flex; width:max-content; animation:marq 38s linear infinite}
+    .marquee:hover .marquee-track{animation-play-state:paused}
+    .tech{display:inline-flex; align-items:center; gap:12px; padding:0 30px; font:600 15px var(--font); letter-spacing:.01em; color:rgba(234,240,255,.6); white-space:nowrap; transition:color .3s}
+    .tech img{width:26px; height:26px; object-fit:contain; filter:grayscale(1) brightness(1.9) contrast(.9); opacity:.75; transition:filter .35s, opacity .35s, transform .35s}
+    .tech .fb{display:none; width:22px; height:22px; color:var(--accent)}
+    .tech.noimg img{display:none}
+    .tech.noimg .fb{display:inline-block}
+    .tech:hover{color:var(--text)}
+    .tech.aws img{border-radius:6px; filter:saturate(.2) brightness(.9); opacity:.8}
+    .tech.aws:hover img{filter:none; opacity:1}
+    .tech:hover img{filter:none; opacity:1; transform:scale(1.15)}
+    @keyframes marq{to{transform:translateX(-50%)}}
+
+    /* ===== Consola: entrada 3D + borde de luz ===== */
+    #soluciones{overflow:hidden}
+    #soluciones > .container{z-index:1}
+    #soluciones .watermark{
+      position:absolute; left:50%; top:40px; transform:translateX(-50%); z-index:0; pointer-events:none; white-space:nowrap;
+      font-size:clamp(80px, 14vw, 210px); font-weight:900; letter-spacing:-.04em; line-height:1;
+      color:transparent; -webkit-text-stroke:1px rgba(46,167,255,.10);
+    }
+    .console.reveal{transform:perspective(1400px) rotateX(18deg) translateY(60px) scale(.94); transform-origin:50% 0; transition-duration:1.3s}
+    .console.reveal.in{transform:none}
+    .console::before{
+      content:""; position:absolute; inset:0; border-radius:inherit; padding:1.5px; pointer-events:none; z-index:4;
+      background:conic-gradient(from var(--ang), transparent 0 62%, #2EA7FF 76%, #FFD400 86%, transparent 95%);
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
+      animation:spin 8s linear infinite;
+    }
+    .console::after{ /* reflejo de luz superior */
+      content:""; position:absolute; left:10%; right:10%; top:-1px; height:1px; z-index:4; pointer-events:none;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent);
+    }
+    /* Tarjetas holográficas */
+    .svc.in{opacity:1; animation:none; transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0); transition:transform .25s ease, border-color .25s, box-shadow .25s}
+    .svc.in:hover{box-shadow:0 22px 50px rgba(0,0,0,.45), 0 0 0 1px rgba(46,167,255,.25), 0 0 40px rgba(46,167,255,.12)}
+    .svc::after{ /* brillo holográfico */
+      content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s;
+      background:linear-gradient(115deg, transparent 30%, rgba(124,200,255,.10) 45%, rgba(255,228,122,.10) 55%, transparent 70%);
+      background-size:250% 100%; background-position:var(--hx,50%) 0;
+    }
+    .svc:hover::after{opacity:1}
+    /* Editor de código animado */
+    .code-line{transform-box:fill-box; transform-origin:left center; transform:scaleX(0); animation:typeLine 7s ease-out infinite; animation-delay:var(--cd,0s)}
+    @keyframes typeLine{0%{transform:scaleX(0)} 8%,86%{transform:scaleX(1)} 94%,100%{transform:scaleX(0)}}
+    .caret{animation:blinkc 1s steps(1) infinite}
+    @keyframes blinkc{50%{opacity:0}}
+
+
+    /* ===== Quiénes somos ===== */
+    .who{display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center}
+    .who h2{margin:10px 0 18px; font-size:clamp(30px, 4vw, 46px); line-height:1.08; letter-spacing:-.02em}
+    .who .lead{font-size:18px; line-height:1.7; color:rgba(234,240,255,.86); margin:0 0 16px}
+    .who p{color:var(--muted); font-size:15.5px; line-height:1.75; margin:0 0 14px}
+    .name-box{
+      margin-top:22px; display:flex; gap:16px; align-items:center; padding:16px 18px; border-radius:16px;
+      background:linear-gradient(100deg, rgba(46,167,255,.12), rgba(255,212,0,.06)); border:1px solid rgba(46,167,255,.25);
+    }
+    .name-box .word{font:800 22px var(--font); letter-spacing:.02em; background:var(--brand-grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .name-box .eq{font:600 14px var(--mono); color:var(--muted)}
+    .name-box span:last-child{font-size:14px; color:var(--muted)}
+    .z-card{position:relative; aspect-ratio:1/1; max-width:420px; width:100%; justify-self:center; border-radius:28px; overflow:hidden;
+      background:radial-gradient(circle at 30% 25%, rgba(46,167,255,.22), transparent 55%), radial-gradient(circle at 75% 80%, rgba(255,212,0,.16), transparent 55%), rgba(6,16,42,.85);
+      border:1px solid rgba(46,167,255,.25); box-shadow:0 40px 90px rgba(0,0,0,.45)}
+    .z-card::before{content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(46,167,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(46,167,255,.07) 1px, transparent 1px); background-size:28px 28px}
+    .z-card svg{position:absolute; inset:0; width:100%; height:100%}
+    .z-path{stroke-dasharray:var(--len); stroke-dashoffset:var(--len); transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1); transition-delay:var(--zd,0s)}
+    .z-card.in .z-path{stroke-dashoffset:0}
+    .z-node{opacity:0; transform-box:fill-box; transform-origin:center; transform:scale(0); transition:opacity .4s, transform .5s cubic-bezier(.3,1.6,.5,1); transition-delay:var(--zd,0s)}
+    .z-card.in .z-node{opacity:1; transform:scale(1)}
+    .z-card.in .z-node.p{animation:zpulse 2.4s ease-in-out infinite; animation-delay:calc(var(--zd,0s) + 1.6s)}
+    @keyframes zpulse{50%{transform:scale(1.4)}}
+    .z-tag{position:absolute; left:18px; bottom:16px; font:11px var(--mono); letter-spacing:.14em; color:rgba(234,240,255,.5)}
+    .z-tag b{color:var(--highlight)}
+
+    .mvv{margin-top:56px}
+    .mvv .tile h3{margin-top:14px}
+    .mvv .tile p{font-size:14.5px}
+    .mvv .checklist{margin-top:10px}
+    @media (max-width: 980px){ .who{grid-template-columns:1fr} .z-card{max-width:340px} }
+    @media (prefers-reduced-motion: reduce){ .z-path{stroke-dashoffset:0 !important} .z-node{opacity:1 !important; transform:none !important} }
+
     /* Problemas */
     .signal{padding:22px; border-radius:18px; border:1px solid var(--line2); background:var(--panel2)}
     .signal h3{margin:0 0 12px; font-size:16px}
@@ -606,6 +692,11 @@
     <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></symbol>
     <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-nodes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 11 16.7 6M7.3 13l9.4 5"/></symbol>
+    <symbol id="i-test" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+    <symbol id="i-life" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   </svg>
 
@@ -625,7 +716,7 @@
         <a href="#resolvemos">Qué resolvemos</a>
         <a href="#proceso">Cómo trabajamos</a>
         <a href="#casos">Casos</a>
-        <a href="#sobre">Sobre</a>
+        <a href="#nosotros">Quiénes somos</a>
       </nav>
 
       <div class="nav-cta">
@@ -647,11 +738,11 @@
       <div class="container">
       <div class="hero">
         <div>
-          <div class="kicker intro" style="--d:.1s">Cloud · DevOps · IA &amp; Automatización</div>
-          <h1 class="headline intro" style="--d:.25s">Infraestructura cloud que <em>no te quita el sueño.</em></h1>
+          <div class="kicker intro" style="--d:.1s">Software · Cloud · DevOps · IA</div>
+          <h1 class="headline intro" style="--d:.25s">Software y nube que <em>no te quitan el sueño.</em></h1>
           <p class="sub intro" style="--d:.45s">
-            Diseñamos, modernizamos y automatizamos tu plataforma en la nube, y sumamos IA donde genera
-            valor real: despliegues predecibles, procesos sin tareas manuales y costos bajo control.
+            Desarrollamos el software de tu empresa y la nube donde corre: plataformas a medida, cloud segura
+            e IA que automatiza tu operación. Un solo equipo, de la idea a producción.
           </p>
 
           <div class="cta intro" style="--d:.6s">
@@ -705,19 +796,26 @@
       </div>
     </section>
 
+    <!-- TECNOLOGÍAS -->
+    <div class="marquee" aria-label="Tecnologías con las que trabajamos">
+      <!-- Logos: Simple Icons (CDN). Los de AWS van en assets/tech/ desde el paquete oficial "AWS Architecture Icons". -->
+      <div class="marquee-track"><span class="tech aws"><img src="assets/tech/aws.svg" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-cloud"/></svg>AWS</span><span class="tech"><img src="https://cdn.simpleicons.org/react" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>React</span><span class="tech"><img src="https://cdn.simpleicons.org/nodedotjs" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>Node.js</span><span class="tech"><img src="https://cdn.simpleicons.org/python" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>Python</span><span class="tech"><img src="https://cdn.simpleicons.org/typescript" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>TypeScript</span><span class="tech"><img src="https://cdn.simpleicons.org/terraform" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>Terraform</span><span class="tech"><img src="https://cdn.simpleicons.org/kubernetes" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>Kubernetes</span><span class="tech"><img src="https://cdn.simpleicons.org/docker" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>Docker</span><span class="tech"><img src="https://cdn.simpleicons.org/githubactions" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>GitHub Actions</span><span class="tech aws"><img src="assets/tech/bedrock.svg" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-cloud"/></svg>Amazon Bedrock</span><span class="tech aws"><img src="assets/tech/lambda.svg" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-cloud"/></svg>AWS Lambda</span><span class="tech"><img src="https://cdn.simpleicons.org/postgresql" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>PostgreSQL</span><span class="tech aws"><img src="assets/tech/dynamodb.svg" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-cloud"/></svg>Amazon DynamoDB</span><span class="tech"><img src="https://cdn.simpleicons.org/flutter" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>Flutter</span><span class="tech aws"><img src="assets/tech/cloudfront.svg" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-cloud"/></svg>Amazon CloudFront</span><span class="tech"><img src="https://cdn.simpleicons.org/nextdotjs/ffffff" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>Next.js</span><span class="tech aws" aria-hidden="true"><img src="assets/tech/aws.svg" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-cloud"/></svg>AWS</span><span class="tech" aria-hidden="true"><img src="https://cdn.simpleicons.org/react" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>React</span><span class="tech" aria-hidden="true"><img src="https://cdn.simpleicons.org/nodedotjs" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>Node.js</span><span class="tech" aria-hidden="true"><img src="https://cdn.simpleicons.org/python" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>Python</span><span class="tech" aria-hidden="true"><img src="https://cdn.simpleicons.org/typescript" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>TypeScript</span><span class="tech" aria-hidden="true"><img src="https://cdn.simpleicons.org/terraform" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>Terraform</span><span class="tech" aria-hidden="true"><img src="https://cdn.simpleicons.org/kubernetes" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>Kubernetes</span><span class="tech" aria-hidden="true"><img src="https://cdn.simpleicons.org/docker" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>Docker</span><span class="tech" aria-hidden="true"><img src="https://cdn.simpleicons.org/githubactions" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>GitHub Actions</span><span class="tech aws" aria-hidden="true"><img src="assets/tech/bedrock.svg" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-cloud"/></svg>Amazon Bedrock</span><span class="tech aws" aria-hidden="true"><img src="assets/tech/lambda.svg" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-cloud"/></svg>AWS Lambda</span><span class="tech" aria-hidden="true"><img src="https://cdn.simpleicons.org/postgresql" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>PostgreSQL</span><span class="tech aws" aria-hidden="true"><img src="assets/tech/dynamodb.svg" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-cloud"/></svg>Amazon DynamoDB</span><span class="tech" aria-hidden="true"><img src="https://cdn.simpleicons.org/flutter" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>Flutter</span><span class="tech aws" aria-hidden="true"><img src="assets/tech/cloudfront.svg" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-cloud"/></svg>Amazon CloudFront</span><span class="tech" aria-hidden="true"><img src="https://cdn.simpleicons.org/nextdotjs/ffffff" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><svg class="fb"><use href="#i-code"/></svg>Next.js</span></div>
+    </div>
+
     <!-- SOLUCIONES -->
     <section id="soluciones" class="section alt">
+      <div class="watermark" aria-hidden="true">BUILD · SECURE · SCALE</div>
       <div class="container">
         <div class="section-head reveal">
           <div class="kicker">Soluciones</div>
-          <h2>Tecnología que protege, escala y <em class="grad">trabaja por vos</em></h2>
-          <p>Tres capacidades que se integran: una base cloud segura, una plataforma que entrega rápido y sin errores, e inteligencia artificial que automatiza tu operación.</p>
+          <h2>Construimos el software, la nube y la IA <em class="grad">que tu empresa necesita</em></h2>
+          <p>Nos hacemos cargo del ciclo completo: desarrollamos tu software, lo desplegamos en una nube segura, lo operamos y lo potenciamos con inteligencia artificial. Un solo equipo responsable, de la idea a producción.</p>
         </div>
 
         <div class="sol-strip reveal">
-          <span><b>16</b> soluciones</span>
-          <span><b>3</b> módulos integrados</span>
-          <span><b>AWS</b>-first · seguridad por defecto</span>
+          <span><b>21</b> soluciones</span>
+          <span><b>4</b> módulos integrados</span>
+          <span><b>End-to-end</b> · de la idea a producción</span>
           <span class="live">operando en producción</span>
         </div>
 
@@ -725,20 +823,26 @@
           <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
           <div class="rail" role="tablist" aria-label="Módulos de soluciones">
             <div class="rail-label">// SELECCIONÁ UN MÓDULO</div>
-          <button class="tab" role="tab" id="t-cloud" aria-controls="p-cloud" aria-selected="true" tabindex="0">
+          <button class="tab" role="tab" id="t-soft" aria-controls="p-soft" aria-selected="true" tabindex="0">
             <span class="num">01</span>
+            <span class="name">Desarrollo de software</span>
+            <span class="meta">6 soluciones</span>
+            <span class="bar"><i></i></span>
+          </button>
+          <button class="tab" role="tab" id="t-cloud" aria-controls="p-cloud" aria-selected="false" tabindex="-1">
+            <span class="num">02</span>
             <span class="name">Cloud, modernización y seguridad</span>
             <span class="meta">6 soluciones</span>
             <span class="bar"><i></i></span>
           </button>
           <button class="tab" role="tab" id="t-devops" aria-controls="p-devops" aria-selected="false" tabindex="-1">
-            <span class="num">02</span>
+            <span class="num">03</span>
             <span class="name">DevOps y plataforma</span>
-            <span class="meta">4 soluciones</span>
+            <span class="meta">3 soluciones</span>
             <span class="bar"><i></i></span>
           </button>
           <button class="tab" role="tab" id="t-ia" aria-controls="p-ia" aria-selected="false" tabindex="-1">
-            <span class="num">03</span>
+            <span class="num">04</span>
             <span class="name">IA y automatización</span>
             <span class="meta">6 soluciones</span>
             <span class="bar"><i></i></span>
@@ -747,10 +851,61 @@
           </div>
 
           <div class="stage">
-          <div class="panel show" id="p-cloud" role="tabpanel" aria-labelledby="t-cloud">
+          <div class="panel show" id="p-soft" role="tabpanel" aria-labelledby="t-soft">
             <div class="panel-head">
               <div>
-                <div class="mod">MÓDULO <b>01</b> // CLOUD · SECURITY</div>
+                <div class="mod">MÓDULO <b>01</b> // SOFTWARE · ENGINEERING</div>
+                <h3>Software a medida, construido para escalar</h3>
+                <p>Diseñamos, desarrollamos y mantenemos las plataformas y apps de tu empresa, con calidad de producción, pruebas automatizadas y la nube incluida.</p>
+              </div>
+              <div class="viz" aria-hidden="true">
+                <svg viewBox="0 0 260 180" preserveAspectRatio="xMidYMid meet">
+                  <rect x="0" y="0" width="260" height="26" fill="rgba(255,255,255,.03)"/>
+                  <circle cx="14" cy="13" r="4" fill="#2EA7FF"/><circle cx="27" cy="13" r="4" fill="#FFD400"/><circle cx="40" cy="13" r="4" fill="rgba(255,255,255,.2)"/>
+                  <text x="58" y="16" font-family="monospace" font-size="9" fill="rgba(234,240,255,.55)">app/platform.ts</text>
+                  <text x="18" y="52" font-family="monospace" font-size="8" fill="rgba(234,240,255,.25)">1</text><rect class="code-line" x="36" y="45" width="60" height="6" rx="3" fill="#2EA7FF" style="--cd:0.00s"/><text x="18" y="67" font-family="monospace" font-size="8" fill="rgba(234,240,255,.25)">2</text><rect class="code-line" x="36" y="60" width="120" height="6" rx="3" fill="rgba(234,240,255,.55)" style="--cd:0.35s"/><text x="18" y="82" font-family="monospace" font-size="8" fill="rgba(234,240,255,.25)">3</text><rect class="code-line" x="52" y="75" width="90" height="6" rx="3" fill="#FFD400" style="--cd:0.70s"/><text x="18" y="97" font-family="monospace" font-size="8" fill="rgba(234,240,255,.25)">4</text><rect class="code-line" x="52" y="90" width="140" height="6" rx="3" fill="rgba(234,240,255,.55)" style="--cd:1.05s"/><text x="18" y="112" font-family="monospace" font-size="8" fill="rgba(234,240,255,.25)">5</text><rect class="code-line" x="68" y="105" width="110" height="6" rx="3" fill="#7CC8FF" style="--cd:1.40s"/><text x="18" y="127" font-family="monospace" font-size="8" fill="rgba(234,240,255,.25)">6</text><rect class="code-line" x="68" y="120" width="70" height="6" rx="3" fill="rgba(234,240,255,.4)" style="--cd:1.75s"/><text x="18" y="142" font-family="monospace" font-size="8" fill="rgba(234,240,255,.25)">7</text><rect class="code-line" x="52" y="135" width="50" height="6" rx="3" fill="#FFD400" style="--cd:2.10s"/><text x="18" y="157" font-family="monospace" font-size="8" fill="rgba(234,240,255,.25)">8</text><rect class="code-line" x="36" y="150" width="30" height="6" rx="3" fill="rgba(234,240,255,.55)" style="--cd:2.45s"/>
+                  <rect class="caret" x="200" y="150" width="6" height="11" fill="#FFD400"/>
+                  <text x="150" y="172" font-family="monospace" font-size="8" fill="#FFD400">✓ build passing</text>
+                </svg>
+              </div>
+            </div>
+            <div class="svc-grid">
+              <article class="svc" style="--i:0">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-window"/></svg></div><h4>Plataformas web a medida</h4></div>
+                <p>Sistemas de gestión, portales de clientes y plataformas SaaS diseñadas para tu negocio, escalables desde el día uno.</p>
+                <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Python</span></div>
+              </article>
+              <article class="svc" style="--i:1">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-phone"/></svg></div><h4>Apps móviles</h4></div>
+                <p>Aplicaciones iOS y Android para tus clientes o tu equipo, publicadas y mantenidas en las tiendas.</p>
+                <div class="chips"><span class="chip">iOS</span><span class="chip">Android</span><span class="chip">Multiplataforma</span></div>
+              </article>
+              <article class="svc" style="--i:2">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-nodes"/></svg></div><h4>APIs y microservicios</h4></div>
+                <p>Backends robustos, documentados y seguros, preparados para alto tráfico y nuevas integraciones.</p>
+                <div class="chips"><span class="chip">REST</span><span class="chip">Serverless</span><span class="chip">Eventos</span></div>
+              </article>
+              <article class="svc" style="--i:3">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-plug"/></svg></div><h4>Integraciones entre sistemas</h4></div>
+                <p>Conectamos ERP, CRM, bancos, pasarelas de pago y sistemas legacy para que la información fluya sola.</p>
+                <div class="chips"><span class="chip">ERP</span><span class="chip">Pagos</span><span class="chip">Legacy</span></div>
+              </article>
+              <article class="svc" style="--i:4">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-test"/></svg></div><h4>QA y testing automatizado</h4></div>
+                <p>Pruebas automatizadas funcionales, de API y de regresión para lanzar sin miedo y sin bugs en producción.</p>
+                <div class="chips"><span class="chip">E2E</span><span class="chip">API tests</span><span class="chip">Regresión</span></div>
+              </article>
+              <article class="svc" style="--i:5">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-life"/></svg></div><h4>Mantenimiento y evolución</h4></div>
+                <p>Nos hacemos cargo del software en producción: soporte, mejoras continuas y nuevas funcionalidades.</p>
+                <div class="chips"><span class="chip">Soporte</span><span class="chip">Roadmap</span><span class="chip">SLA</span></div>
+              </article>
+            </div>
+          </div>
+          <div class="panel" id="p-cloud" role="tabpanel" aria-labelledby="t-cloud" hidden>
+            <div class="panel-head">
+              <div>
+                <div class="mod">MÓDULO <b>02</b> // CLOUD · SECURITY</div>
                 <h3>Una base cloud blindada y lista para crecer</h3>
                 <p>Arquitectura, migración y seguridad para que tu plataforma sea resiliente, cumpla buenas prácticas y no tenga sorpresas en la factura.</p>
               </div>
@@ -803,7 +958,7 @@
           <div class="panel" id="p-devops" role="tabpanel" aria-labelledby="t-devops" hidden>
             <div class="panel-head">
               <div>
-                <div class="mod">MÓDULO <b>02</b> // DEVOPS · PLATFORM</div>
+                <div class="mod">MÓDULO <b>03</b> // DEVOPS · PLATFORM</div>
                 <h3>Entregas rápidas, seguras y sin miedo</h3>
                 <p>Pipelines automatizados, infraestructura versionada y visibilidad total: cada cambio llega a producción probado y con rollback listo.</p>
               </div>
@@ -840,17 +995,12 @@
                 <p>Logs, métricas, trazas y alarmas accionables para enterarte antes que tus usuarios.</p>
                 <div class="chips"><span class="chip">CloudWatch</span><span class="chip">Dashboards</span><span class="chip">Alertas</span></div>
               </article>
-              <article class="svc" style="--i:3">
-                <div class="svc-top"><div class="icon"><svg><use href="#i-plug"/></svg></div><h4>Software & Integraciones</h4></div>
-                <p>APIs, integraciones y automatizaciones serverless para conectar tu ecosistema.</p>
-                <div class="chips"><span class="chip">APIs</span><span class="chip">Serverless</span><span class="chip">Eventos</span></div>
-              </article>
             </div>
           </div>
           <div class="panel" id="p-ia" role="tabpanel" aria-labelledby="t-ia" hidden>
             <div class="panel-head">
               <div>
-                <div class="mod">MÓDULO <b>03</b> // AI · AUTOMATION</div>
+                <div class="mod">MÓDULO <b>04</b> // AI · AUTOMATION</div>
                 <h3>IA que trabaja por tu negocio</h3>
                 <p>Agentes, asistentes y automatizaciones que eliminan tareas manuales, atienden 24/7 y conectan tus procesos de punta a punta.</p>
               </div>
@@ -1040,43 +1190,74 @@
       </div>
     </section>
 
-    <!-- SOBRE -->
-    <section id="sobre" class="section alt">
+    <!-- QUIÉNES SOMOS -->
+    <section id="nosotros" class="section alt">
       <div class="container">
-        <div class="section-head reveal">
-          <div class="kicker">Sobre Zviazok</div>
-          <h2>Zviazok significa <em class="grad">conexión</em></h2>
-          <p>Somos el puente entre lo que tu negocio necesita y cómo se ejecuta técnicamente. Trabajás directo con quien diseña y construye, sin intermediarios.</p>
-        </div>
-
-        <div class="grid-3">
-          <div class="signal">
-            <h3>Cómo entregamos</h3>
-            <ul class="checklist">
-              <li><svg><use href="#i-check"/></svg>Todo versionado en tu repositorio, no en el nuestro</li>
-              <li><svg><use href="#i-check"/></svg>Seguridad por defecto y mínimo privilegio</li>
-              <li><svg><use href="#i-check"/></svg>Documentación y runbooks claros</li>
-              <li><svg><use href="#i-check"/></svg>Handover real para tu equipo</li>
-            </ul>
-          </div>
-          <div class="signal">
-            <h3>Nuestros principios</h3>
-            <ul class="checklist">
-              <li><svg><use href="#i-check"/></svg>Infraestructura simple, operable y sin dependencias innecesarias</li>
-              <li><svg><use href="#i-check"/></svg>Decisiones explicadas: sabés el porqué de cada elección</li>
-              <li><svg><use href="#i-check"/></svg>Costos visibles desde el primer día</li>
-              <li><svg><use href="#i-check"/></svg>Buenas prácticas de AWS Well-Architected</li>
-            </ul>
-          </div>
-          <div class="signal">
-            <h3>Stack habitual</h3>
-            <p class="muted" style="margin:0;font-size:14px">Elegimos según el caso, no por moda.</p>
-            <div class="stack">
-              <span class="chip">AWS</span><span class="chip">Terraform</span><span class="chip">GitHub Actions</span>
-              <span class="chip">Docker</span><span class="chip">ECS / EKS</span><span class="chip">Lambda</span>
-              <span class="chip">CloudWatch</span><span class="chip">Python</span><span class="chip">Node.js</span>
+        <div class="who">
+          <div class="reveal">
+            <div class="kicker">Quiénes somos</div>
+            <h2>Una consultora creada para <em class="grad">conectar negocio y tecnología</em></h2>
+            <p class="lead">
+              Zviazok Solutions es una consultora de tecnología especializada en desarrollo de software,
+              cloud, DevOps e inteligencia artificial.
+            </p>
+            <p>
+              Acompañamos a empresas de Latinoamérica a construir, modernizar y operar sus sistemas con criterio
+              de producción: diseñamos la solución, la desarrollamos, la llevamos a una nube segura y la dejamos
+              funcionando, documentada y lista para crecer.
+            </p>
+            <p>
+              Trabajamos como una extensión de tu equipo, con comunicación directa, decisiones explicadas y
+              foco en resultados medibles: menos incidentes, entregas más rápidas, costos bajo control y
+              procesos que funcionan solos.
+            </p>
+            <div class="name-box">
+              <span class="word">Zviazok</span><span class="eq">=</span><span>significa <b style="color:var(--text)">conexión</b>. Conectamos sistemas, equipos y objetivos de negocio.</span>
             </div>
           </div>
+
+          <div class="z-card reveal" id="zcard">
+            <svg viewBox="0 0 400 440" aria-hidden="true">
+              <defs><linearGradient id="zg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2EA7FF"/><stop offset="1" stop-color="#FFD400"/></linearGradient></defs>
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+                <path class="z-path" d="M90 110 L160 110 L230 110 L310 110" stroke="#2EA7FF" style="--len:222"/>
+                <path class="z-path" d="M310 110 L250 170 L200 220 L150 270 L90 330" stroke="url(#zg)" style="--len:313; --zd:.6s"/>
+                <path class="z-path" d="M90 330 L170 330 L240 330 L310 330" stroke="#FFD400" style="--len:222; --zd:1.2s"/>
+                <!-- ramas tipo circuito -->
+                <path class="z-path" d="M160 110 L160 70 L200 70" stroke="#2EA7FF" stroke-width="2.5" style="--len:84; --zd:.4s" opacity=".7"/>
+                <path class="z-path" d="M240 330 L240 370 L200 370" stroke="#FFD400" stroke-width="2.5" style="--len:84; --zd:1.6s" opacity=".7"/>
+                <path class="z-path" d="M250 170 L300 170" stroke="url(#zg)" stroke-width="2.5" style="--len:52; --zd:1s" opacity=".7"/>
+              </g>
+              <circle class="z-node p" cx="90" cy="110" r="9" fill="#06102A" stroke="#2EA7FF" stroke-width="4" style="--zd:0.00s"/><circle class="z-node" cx="160" cy="110" r="9" fill="#06102A" stroke="#2EA7FF" stroke-width="4" style="--zd:0.15s"/><circle class="z-node p" cx="230" cy="110" r="9" fill="#06102A" stroke="#2EA7FF" stroke-width="4" style="--zd:0.30s"/><circle class="z-node" cx="310" cy="110" r="9" fill="#06102A" stroke="#2EA7FF" stroke-width="4" style="--zd:0.45s"/>
+              <circle class="z-node" cx="250" cy="170" r="7" fill="url(#zg)" style="--zd:0.60s"/><circle class="z-node p" cx="200" cy="220" r="7" fill="url(#zg)" style="--zd:0.75s"/><circle class="z-node" cx="150" cy="270" r="7" fill="url(#zg)" style="--zd:0.90s"/>
+              <circle class="z-node" cx="90" cy="330" r="9" fill="#06102A" stroke="#FFD400" stroke-width="4" style="--zd:1.20s"/><circle class="z-node p" cx="170" cy="330" r="9" fill="#06102A" stroke="#FFD400" stroke-width="4" style="--zd:1.35s"/><circle class="z-node" cx="240" cy="330" r="9" fill="#06102A" stroke="#FFD400" stroke-width="4" style="--zd:1.50s"/><circle class="z-node p" cx="310" cy="330" r="9" fill="#06102A" stroke="#FFD400" stroke-width="4" style="--zd:1.65s"/>
+              <circle class="z-node" cx="200" cy="70" r="5" fill="#2EA7FF" style="--zd:.9s"/><circle class="z-node" cx="200" cy="370" r="5" fill="#FFD400" style="--zd:2s"/><circle class="z-node" cx="300" cy="170" r="5" fill="#FFD400" style="--zd:1.4s"/>
+            </svg>
+            <div class="z-tag">CONNECTING SYSTEMS · <b>EMPOWERING BUSINESS</b></div>
+          </div>
+        </div>
+
+        <div class="grid-3 mvv">
+          <article class="tile">
+            <div class="icon"><svg><use href="#i-compass"/></svg></div>
+            <h3>Nuestra misión</h3>
+            <p>Ser el socio tecnológico que transforma las necesidades de cada empresa en software y plataformas cloud seguras, escalables y simples de operar, para que el negocio crezca con confianza.</p>
+          </article>
+          <article class="tile">
+            <div class="icon"><svg><use href="#i-spark"/></svg></div>
+            <h3>Nuestra visión</h3>
+            <p>Que cualquier empresa, sin importar su tamaño, pueda acceder a tecnología de nivel enterprise: automatizada, segura e impulsada por inteligencia artificial.</p>
+          </article>
+          <article class="tile">
+            <div class="icon"><svg><use href="#i-shield"/></svg></div>
+            <h3>Nuestros valores</h3>
+            <ul class="checklist">
+              <li><svg><use href="#i-check"/></svg>Seguridad por defecto, en cada decisión</li>
+              <li><svg><use href="#i-check"/></svg>Transparencia: sabés qué hacemos y por qué</li>
+              <li><svg><use href="#i-check"/></svg>Calidad de producción, no prototipos</li>
+              <li><svg><use href="#i-check"/></svg>Tu código y tu infra son tuyos, siempre</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -1152,8 +1333,9 @@
 
               <fieldset class="field" id="f-sol">
                 <legend>¿Qué solución necesitás? <small>(podés elegir varias)</small></legend>
+                <div class="opt-group"><span class="g">DESARROLLO DE SOFTWARE</span><div class="opts"><label class="opt"><input type="checkbox" name="solucion" value="Plataforma web a medida"><span>Plataforma web a medida</span></label><label class="opt"><input type="checkbox" name="solucion" value="App móvil"><span>App móvil</span></label><label class="opt"><input type="checkbox" name="solucion" value="APIs y microservicios"><span>APIs y microservicios</span></label><label class="opt"><input type="checkbox" name="solucion" value="Integraciones entre sistemas"><span>Integraciones entre sistemas</span></label><label class="opt"><input type="checkbox" name="solucion" value="QA y testing automatizado"><span>QA y testing automatizado</span></label><label class="opt"><input type="checkbox" name="solucion" value="Mantenimiento y evolución"><span>Mantenimiento y evolución</span></label></div></div>
                 <div class="opt-group"><span class="g">CLOUD, MODERNIZACIÓN Y SEGURIDAD</span><div class="opts"><label class="opt"><input type="checkbox" name="solucion" value="Arquitectura Cloud en AWS"><span>Arquitectura Cloud en AWS</span></label><label class="opt"><input type="checkbox" name="solucion" value="Migración y modernización"><span>Migración y modernización</span></label><label class="opt"><input type="checkbox" name="solucion" value="Ciberseguridad"><span>Ciberseguridad</span></label><label class="opt"><input type="checkbox" name="solucion" value="AWS para SAP"><span>AWS para SAP</span></label><label class="opt"><input type="checkbox" name="solucion" value="AWS para VMware"><span>AWS para VMware</span></label><label class="opt"><input type="checkbox" name="solucion" value="FinOps y costos"><span>FinOps y costos</span></label></div></div>
-                <div class="opt-group"><span class="g">DEVOPS Y PLATAFORMA</span><div class="opts"><label class="opt"><input type="checkbox" name="solucion" value="DevOps y CI/CD"><span>DevOps y CI/CD</span></label><label class="opt"><input type="checkbox" name="solucion" value="Infraestructura como Código"><span>Infraestructura como Código</span></label><label class="opt"><input type="checkbox" name="solucion" value="Observabilidad"><span>Observabilidad</span></label><label class="opt"><input type="checkbox" name="solucion" value="Software e Integraciones"><span>Software e Integraciones</span></label></div></div>
+                <div class="opt-group"><span class="g">DEVOPS Y PLATAFORMA</span><div class="opts"><label class="opt"><input type="checkbox" name="solucion" value="DevOps y CI/CD"><span>DevOps y CI/CD</span></label><label class="opt"><input type="checkbox" name="solucion" value="Infraestructura como Código"><span>Infraestructura como Código</span></label><label class="opt"><input type="checkbox" name="solucion" value="Observabilidad"><span>Observabilidad</span></label></div></div>
                 <div class="opt-group"><span class="g">IA Y AUTOMATIZACIÓN</span><div class="opts"><label class="opt"><input type="checkbox" name="solucion" value="IA agéntica"><span>IA agéntica</span></label><label class="opt"><input type="checkbox" name="solucion" value="IA a la medida"><span>IA a la medida</span></label><label class="opt"><input type="checkbox" name="solucion" value="Chatbots y asistentes virtuales"><span>Chatbots y asistentes virtuales</span></label><label class="opt"><input type="checkbox" name="solucion" value="Automatización inteligente"><span>Automatización inteligente</span></label><label class="opt"><input type="checkbox" name="solucion" value="Automatización y conciliación financiera"><span>Automatización y conciliación financiera</span></label><label class="opt"><input type="checkbox" name="solucion" value="Robótica de servicio"><span>Robótica de servicio</span></label></div></div>
                 <div class="opt-group"><span class="g">OTRO</span><div class="opts"><label class="opt"><input type="checkbox" name="solucion" value="Todavía no lo sé, necesito un diagnóstico"><span>Todavía no lo sé, necesito un diagnóstico</span></label></div></div>
                 <span class="err">Elegí al menos una opción.</span>
@@ -1239,6 +1421,10 @@
     // Escalonado dentro de las grillas
     document.querySelectorAll(".grid-3, .grid-4, .grid-2").forEach(g =>
       [...g.children].forEach((c,i) => { c.classList.add("reveal"); c.style.setProperty("--rd", (i%6)*0.07 + "s"); io.observe(c); }));
+
+    // La "Z" de nodos se dibuja al entrar en pantalla
+    const zc = document.getElementById("zcard");
+    if (zc) new IntersectionObserver(([e], o) => { if (e.isIntersecting){ zc.classList.add("in"); o.disconnect(); } }, {threshold:.35}).observe(zc);
 
     // Brillo que sigue al cursor en tarjetas
     document.querySelectorAll(".tile, .case").forEach(el => el.addEventListener("pointermove", e => {
@@ -1348,7 +1534,7 @@
         });
         cur = i; if (focus) tabs[i].focus();
         // reinicia la animación de entrada de las tarjetas
-        panels[i].querySelectorAll(".svc").forEach(c => { c.style.animation = "none"; c.offsetHeight; c.style.animation = ""; });
+        panels[i].querySelectorAll(".svc").forEach(c => { c.classList.remove("in"); c.style.animation = "none"; c.offsetHeight; c.style.animation = ""; });
         t0 = performance.now();
       }
       function tick(now){
@@ -1370,9 +1556,18 @@
       consoleEl.addEventListener("pointerleave", () => { if (auto){ t0 = performance.now() - parseFloat(tabs[cur].querySelector(".bar i").style.width || 0)/100*DUR; raf = requestAnimationFrame(tick); } });
       // arranca la rotación cuando la consola entra en pantalla
       new IntersectionObserver(([e], o) => { if (e.isIntersecting){ o.disconnect(); select(0); if (auto) raf = requestAnimationFrame(tick); else stopAuto(); } }, {threshold:.3}).observe(consoleEl);
-      document.querySelectorAll(".svc").forEach(el => el.addEventListener("pointermove", e => {
-        const r = el.getBoundingClientRect(); el.style.setProperty("--mx", (e.clientX-r.left)+"px"); el.style.setProperty("--my", (e.clientY-r.top)+"px");
-      }));
+      document.querySelectorAll(".svc").forEach(el => {
+        el.addEventListener("animationend", () => el.classList.add("in"));
+        el.addEventListener("pointermove", e => {
+          const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          el.style.setProperty("--mx", (e.clientX - r.left) + "px"); el.style.setProperty("--my", (e.clientY - r.top) + "px");
+          if (reduce) return;
+          el.style.setProperty("--ry", ((x - .5) * 10).toFixed(2) + "deg");
+          el.style.setProperty("--rx", ((.5 - y) * 10).toFixed(2) + "deg");
+          el.style.setProperty("--hx", (x * 100).toFixed(0) + "%");
+        });
+        el.addEventListener("pointerleave", () => { el.style.setProperty("--rx","0deg"); el.style.setProperty("--ry","0deg"); });
+      });
     })();
 
 
@@ -1421,19 +1616,27 @@
         data.soluciones = fd.getAll("solucion").join(", ");
         data._replyto = data.email;
 
+        // Abierto con doble clic (file://): FormSubmit no acepta envíos sin origen web
+        if (location.protocol === "file:"){
+          status.className = "form-status error";
+          status.textContent = "Vista local: el envío solo funciona con el sitio servido por http/https (servidor local o sitio publicado).";
+          return;
+        }
         btn.disabled = true; form.classList.add("sending"); form.querySelector(".lbl").textContent = "Enviando…";
         try{
           const r = await fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, {
             method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"}, body:JSON.stringify(data)
           });
           const j = await r.json().catch(() => ({}));
-          if (!r.ok || String(j.success) === "false") throw new Error(j.message || "error");
+          if (!r.ok || String(j.success) === "false") throw new Error(j.message || ("HTTP " + r.status));
           form.style.display = "none"; ok.classList.add("show"); ok.focus();
         }catch(err){
           // Plan B: abrir el cliente de mail con la consulta ya armada
           const body = Object.entries(data).filter(([k]) => !k.startsWith("_")).map(([k,v]) => k + ": " + v).join("\n");
           status.className = "form-status error";
-          status.innerHTML = 'No pudimos enviar el formulario. <a href="mailto:' + LEAD_EMAIL + '?subject=' + encodeURIComponent("Consulta desde la web") + '&body=' + encodeURIComponent(body) + '" style="text-decoration:underline">Enviala por email</a>.';
+          console.warn("Formulario:", err.message);
+          const activ = /activ/i.test(err.message);
+          status.innerHTML = (activ ? "El formulario está pendiente de activación: revisá la casilla de Zviazok y confirmá el mail de FormSubmit. " : "No pudimos enviar el formulario. ") + '<a href="mailto:' + LEAD_EMAIL + '?subject=' + encodeURIComponent("Consulta desde la web") + '&body=' + encodeURIComponent(body) + '" style="text-decoration:underline">Enviala por email</a>.';
         }finally{
           btn.disabled = false; form.classList.remove("sending"); form.querySelector(".lbl").textContent = "Enviar consulta";
         }
