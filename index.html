@@ -1,739 +1,1457 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-  <title>Zviazok Solutions | Software · Cloud · DevOps</title>
-  <meta name="description" content="Zviazok Solutions: Software & Cloud Consulting. Connecting systems. Empowering business." />
+  <title>Zviazok Solutions | Cloud, DevOps, IA y Automatización</title>
+  <meta name="description" content="Consultora de cloud, DevOps, IA y automatización: migración y modernización, AWS para SAP y VMware, ciberseguridad, FinOps, IA agéntica, chatbots, conciliación financiera y robótica de servicio." />
   <meta name="author" content="Zviazok Solutions" />
+  <meta name="theme-color" content="#06102A" />
+  <!-- TODO: reemplazar por el dominio definitivo -->
+  <link rel="canonical" href="https://zviazok.com/" />
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=4">
 
-  <!-- Social (optional but pro) -->
-  <meta property="og:title" content="Zviazok Solutions" />
-  <meta property="og:description" content="Connecting systems. Empowering business." />
+  <!-- Open Graph / redes -->
   <meta property="og:type" content="website" />
-  <!-- Si luego querés, agregamos og:image con una portada -->
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Zviazok Solutions" />
+  <meta property="og:title" content="Zviazok Solutions | Cloud, DevOps y Software" />
+  <meta property="og:description" content="Cloud, DevOps, IA agéntica y automatización para producción real." />
+  <meta property="og:url" content="https://zviazok.com/" />
+  <!-- TODO: crear portada 1200x630 en assets/og-cover.png -->
+  <meta property="og:image" content="https://zviazok.com/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Datos estructurados para Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Zviazok Solutions",
+    "description": "Consultora de software, cloud y DevOps especializada en AWS.",
+    "url": "https://zviazok.com/",
+    "logo": "https://zviazok.com/assets/logo.jpg",
+    "email": "zviazoksolutions@gmail.com",
+    "areaServed": ["AR", "Latinoamérica"],
+    "knowsAbout": ["AWS", "Migración a la nube", "DevOps", "Terraform", "CI/CD", "Observabilidad", "FinOps", "IA agéntica", "Automatización inteligente", "Automatización financiera", "Conciliación financiera", "Robótica de servicio", "SAP en AWS", "VMware en AWS", "Ciberseguridad", "Chatbots", "Asistentes virtuales"]
+  }
+  </script>
 
   <style>
     :root{
-      --bg:#070A12;
-      --bg2:#050714;
-      --panel:rgba(14,19,38,.72);
-      --panel2:rgba(12,16,34,.62);
+      --bg:#06102A;               /* azul marino del logo */
+      --bg2:#030817;
+      --navy:#0B1E4A;
+      --panel:rgba(11,26,66,.55);
+      --panel2:rgba(9,22,56,.5);
       --text:#EAF0FF;
-      --muted:#9AA4B2;
-      --line:rgba(255,255,255,.10);
-      --line2:rgba(255,255,255,.07);
-      --yellow:#FFD400;
-      --blue:#2EA7FF;
+      --muted:#A3ADBD;            /* un punto más claro: mejor contraste AA */
+      --line:rgba(255,255,255,.12);
+      --line2:rgba(255,255,255,.08);
+
+      /* Sistema de color: azul = acción / marca, amarillo = acento puntual */
+      --accent:#2EA7FF;
+      --accent-ink:#04121F;
+      --accent-soft:rgba(46,167,255,.14);
+      --accent-line:rgba(46,167,255,.35);
+      --highlight:#FFD400;        /* amarillo del logo */
+      --yellow-soft:rgba(255,212,0,.14);
+      --yellow-line:rgba(255,212,0,.4);
+      --brand-grad:linear-gradient(100deg, #2EA7FF 0%, #7CC8FF 38%, #FFE15C 70%, #FFD400 100%);
+
       --radius:20px;
-      --shadow: 0 18px 50px rgba(0,0,0,.38);
       --shadow2: 0 10px 30px rgba(0,0,0,.28);
+      --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
     }
 
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
+    html{scroll-behavior:smooth; scroll-padding-top:84px; background-color:var(--bg2)}
     body{
       margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      min-height:100vh;
+      background-color:var(--bg2);
+      font-family:var(--font);
       color:var(--text);
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
       background:
-        radial-gradient(1200px 700px at 14% 18%, rgba(46,167,255,.14), transparent 60%),
-        radial-gradient(1100px 650px at 86% 28%, rgba(255,212,0,.12), transparent 55%),
-        radial-gradient(900px 700px at 55% 90%, rgba(46,167,255,.08), transparent 60%),
-        linear-gradient(180deg, var(--bg), var(--bg2));
+        radial-gradient(900px 600px at 85% 1100px, rgba(255,212,0,.05), transparent 60%),
+        radial-gradient(1000px 700px at 10% 1800px, rgba(46,167,255,.07), transparent 60%),
+        linear-gradient(180deg, var(--bg) 0, var(--bg2) 1400px);
+      background-repeat:no-repeat;
     }
-
     a{color:inherit; text-decoration:none}
-    .container{max-width:1160px; margin:0 auto; padding:24px}
+    img{max-width:100%; display:block}
+    :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:8px}
+
+    .skip{position:absolute; left:-9999px; top:8px; z-index:100; background:var(--accent); color:var(--accent-ink); padding:10px 14px; border-radius:10px; font-weight:700}
+    .skip:focus{left:8px}
+
+    .container{max-width:1160px; margin:0 auto; padding:0 24px}
     .muted{color:var(--muted)}
-    .tiny{font-size:12px}
     .kicker{
-      letter-spacing:.24em;
-      text-transform:uppercase;
-      font-weight:700;
-      font-size:12px;
-      color:rgba(234,240,255,.72);
+      letter-spacing:.2em; text-transform:uppercase; font-weight:700; font-size:12px;
+      background:var(--brand-grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+      display:inline-block;
     }
 
-    /* NAV */
+    /* ---------- NAV ---------- */
     .nav{
-      position:sticky; top:0; z-index:20;
-      backdrop-filter: blur(12px);
-      background: rgba(7,10,18,.62);
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(6,16,42,.55); transition:background .3s;
       border-bottom:1px solid var(--line2);
     }
+    .nav::after{
+      content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+      background:linear-gradient(90deg, transparent, rgba(46,167,255,.7), rgba(255,212,0,.7), transparent);
+      opacity:.6;
+    }
+    .nav.scrolled{background:rgba(6,16,42,.85)}
     .nav-inner{
-      display:flex; align-items:center; justify-content:space-between;
-      padding:14px 24px; max-width:1160px; margin:0 auto;
-      gap:16px;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding:12px 24px; max-width:1160px; margin:0 auto;
     }
-    .brand{
-      display:flex; align-items:center; gap:12px; min-width:220px;
-    }
-    .logo-img{
-      height:42px; width:auto; display:block;
-      border-radius:12px;
-      box-shadow: 0 10px 22px rgba(0,0,0,.25);
-      border:1px solid rgba(255,255,255,.08);
-      background: rgba(255,255,255,.02);
-    }
-    .brand-title{
-      display:flex; flex-direction:column; gap:2px; line-height:1.05;
-    }
-    .brand-title strong{font-size:14px; letter-spacing:.14em}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo-img{width:40px; height:40px; object-fit:cover; border-radius:10px; border:1px solid var(--line2)}
+    .brand-title{display:flex; flex-direction:column; line-height:1.15}
+    .brand-title strong{font-size:14px; letter-spacing:.12em}
     .brand-title span{font-size:12px; color:var(--muted)}
-    .menu{
-      display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+    .menu{display:flex; align-items:center; gap:4px}
+    .menu a{font-size:14px; color:var(--muted); padding:8px 12px; border-radius:10px; transition:color .15s, background .15s}
+    .menu a:hover{color:var(--text); background:rgba(255,255,255,.05)}
+    .nav-cta{display:flex; align-items:center; gap:10px}
+    .burger{
+      display:none; width:42px; height:42px; border-radius:12px;
+      border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--text);
+      cursor:pointer; align-items:center; justify-content:center;
     }
-    .menu a{
-      font-size:13px; color:rgba(154,164,178,.92);
-      padding:8px 10px; border-radius:12px;
-    }
-    .menu a:hover{color:var(--text); background: rgba(255,255,255,.04)}
-    .btn{
-      display:inline-flex; align-items:center; justify-content:center;
-      gap:10px;
-      padding:12px 16px;
-      border-radius:14px;
-      border:1px solid var(--line);
-      background: rgba(255,255,255,.05);
-      font-weight:700;
-      letter-spacing:.02em;
-      box-shadow: 0 8px 20px rgba(0,0,0,.22);
-    }
-    .btn.primary{
-      background: linear-gradient(135deg, rgba(46,167,255,.22), rgba(255,212,0,.18));
-      border-color: rgba(255,255,255,.16);
-    }
-    .btn:hover{transform: translateY(-1px); transition: .16s ease}
-    .btn:active{transform: translateY(0px)}
-    .btn.small{padding:10px 14px; font-size:13px; box-shadow:none}
 
-    /* HERO */
-    .hero{
-      padding:64px 0 26px;
-      display:grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap:22px;
-      align-items:stretch;
+    /* ---------- BOTONES ---------- */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:13px 20px; border-radius:12px;
+      border:1px solid var(--line); background:rgba(255,255,255,.04);
+      font-weight:600; font-size:15px; cursor:pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
     }
-    .hero-left{
-      padding:26px 0;
+    .btn:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.22); background:rgba(255,255,255,.07)}
+    .btn.primary{
+      position:relative; overflow:hidden;
+      background:linear-gradient(100deg, #2EA7FF 0%, #8FD0FF 45%, #FFE47A 75%, #FFD400 100%); background-size:160% 100%; background-position:0 0;
+      color:#04121F; border-color:transparent; font-weight:700;
+      box-shadow:0 8px 28px rgba(46,167,255,.3), 0 0 0 1px rgba(255,255,255,.08) inset;
+      transition:background-position .5s ease, transform .15s ease, box-shadow .3s ease;
+    }
+    .btn.primary:hover{background-position:100% 0; box-shadow:0 10px 34px rgba(255,212,0,.32)}
+    .btn.primary::after{
+      content:""; position:absolute; top:0; bottom:0; width:40%; left:-60%;
+      background:linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+      transform:skewX(-20deg); animation:shine 4.5s ease-in-out 2.2s infinite;
+    }
+    @keyframes shine{0%{left:-60%} 18%,100%{left:130%}}
+    .btn.small{padding:10px 16px; font-size:14px}
+    .btn svg{width:18px; height:18px; flex:0 0 auto}
+
+    /* ---------- HERO ---------- */
+    .hero-wrap{position:relative; overflow:hidden; isolation:isolate; min-height:calc(100vh - 66px); display:flex; align-items:center}
+    .hero-wrap > .container{position:relative; z-index:2; width:100%}
+    #net{position:absolute; inset:0; width:100%; height:100%; z-index:0}
+    .hero-glow{position:absolute; z-index:0; border-radius:50%; filter:blur(80px); pointer-events:none; opacity:.55}
+    .hero-glow.b{width:560px; height:560px; left:-140px; top:-120px; background:rgba(46,167,255,.35); animation:float 14s ease-in-out infinite}
+    .hero-glow.y{width:460px; height:460px; right:-120px; top:120px; background:rgba(255,212,0,.18); animation:float 18s ease-in-out -6s infinite reverse}
+    @keyframes float{0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,30px)}}
+    /* Piso de grilla en perspectiva */
+    .grid-floor{
+      position:absolute; left:-20%; right:-20%; bottom:-10%; height:46%; z-index:1; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(46,167,255,.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(46,167,255,.22) 1px, transparent 1px);
+      background-size:56px 56px;
+      transform:perspective(520px) rotateX(62deg); transform-origin:center top;
+      -webkit-mask-image:linear-gradient(to bottom, transparent, #000 30%, #000 60%, transparent);
+              mask-image:linear-gradient(to bottom, transparent, #000 30%, #000 60%, transparent);
+      animation:grid-move 6s linear infinite; opacity:.55;
+    }
+    @keyframes grid-move{to{background-position:0 56px, 0 0}}
+    .hero-fade{position:absolute; left:0; right:0; bottom:0; height:140px; z-index:1; background:linear-gradient(transparent, var(--bg2)); pointer-events:none}
+
+    /* Animación de entrada */
+    .intro{opacity:0; transform:translateY(22px); filter:blur(6px); animation:intro .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:var(--d,0s)}
+    @keyframes intro{to{opacity:1; transform:none; filter:none}}
+    .headline em{
+      font-style:normal; background:var(--brand-grad); background-size:200% 100%;
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      animation:sheen 6s ease-in-out infinite alternate;
+    }
+    @keyframes sheen{from{background-position:0 0} to{background-position:100% 0}}
+    .hero{
+      padding:64px 0 88px;
+      display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center;
     }
     .headline{
-      margin:12px 0 12px;
-      font-size:52px;
-      line-height:1.04;
-      letter-spacing:-.02em;
+      margin:16px 0 18px; font-size:clamp(36px, 5.2vw, 56px); line-height:1.04; letter-spacing:-.025em; font-weight:800;
     }
-    .sub{
-      margin:0;
-      font-size:17px;
-      line-height:1.65;
-      color:rgba(154,164,178,.96);
-      max-width:60ch;
+    .sub{margin:0; font-size:18px; line-height:1.65; color:var(--muted); max-width:56ch}
+    .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px}
+    .trust{
+      margin-top:28px; display:flex; flex-wrap:wrap; gap:8px 20px;
+      font-size:13px; color:var(--muted);
     }
-    .slogan{
-      margin-top:14px;
-      font-size:13px;
-      letter-spacing:.16em;
-      text-transform:uppercase;
-      color:rgba(234,240,255,.62);
-    }
+    .trust span{display:inline-flex; align-items:center; gap:8px}
+    .trust svg{width:16px; height:16px; color:var(--accent)}
 
-    .pills{
-      margin-top:18px;
-      display:flex; flex-wrap:wrap; gap:10px;
+    /* Tarjeta hero: pipeline como prueba visual */
+    .card{background:var(--panel); border:1px solid var(--line2); border-radius:var(--radius); box-shadow:var(--shadow2)}
+    @property --ang{syntax:"<angle>"; initial-value:0deg; inherits:false}
+    .hero-card{position:relative; overflow:hidden; background:rgba(8,20,52,.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      box-shadow:0 30px 80px rgba(0,0,0,.45), 0 0 60px rgba(46,167,255,.12)}
+    .hero-card::before{
+      content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none;
+      background:conic-gradient(from var(--ang), transparent 0 55%, #2EA7FF 70%, #FFD400 82%, transparent 92%);
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude;
+      animation:spin 6s linear infinite;
     }
-    .pill{
-      font-size:12px;
-      color:rgba(154,164,178,.98);
-      padding:9px 12px;
-      border-radius:999px;
-      border:1px solid var(--line2);
-      background: rgba(255,255,255,.03);
-    }
+    @keyframes spin{to{--ang:360deg}}
+    .step{transition:opacity .4s ease}
+    .step.pending{opacity:.35}
+    .step.pending .dot svg, .step.running .dot svg{opacity:0}
+    .step.running .dot{border-color:transparent; border-top-color:var(--highlight); border-right-color:var(--highlight); background:transparent; animation:rot .7s linear infinite}
+    .step.running .t{color:var(--highlight)}
+    @keyframes rot{to{transform:rotate(360deg)}}
+    .step.done .dot{animation:pop .35s ease}
+    @keyframes pop{50%{transform:scale(1.35)}}
+    .step.live.done .dot{box-shadow:0 0 0 0 rgba(255,212,0,.6); animation:pulse 1.8s ease-out infinite}
+    @keyframes pulse{to{box-shadow:0 0 0 10px rgba(255,212,0,0)}}
+    .progress{height:2px; background:rgba(255,255,255,.06)}
+    .progress i{display:block; height:100%; width:0; background:var(--brand-grad); transition:width .6s ease}
+    .term-bar{display:flex; align-items:center; gap:6px; padding:12px 16px; border-bottom:1px solid var(--line2); background:rgba(255,255,255,.02)}
+    .term-bar i{width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.14)}
+    .term-bar i:nth-child(1){background:#2EA7FF}
+    .term-bar i:nth-child(2){background:#FFD400}
+    .term-bar span{margin-left:8px; font:12px var(--mono); color:var(--muted)}
+    .pipeline{list-style:none; margin:0; padding:18px 18px 6px; font:13px/1.5 var(--mono)}
+    .step{display:grid; grid-template-columns:22px 1fr auto; gap:10px; align-items:center; padding:9px 0; border-bottom:1px dashed var(--line2)}
+    .step:last-child{border-bottom:none}
+    .dot{width:18px; height:18px; border-radius:50%; display:grid; place-items:center; background:var(--accent-soft); border:1px solid var(--accent-line)}
+    .dot svg{width:11px; height:11px; color:var(--accent)}
+    .step b{font-weight:600; color:var(--text)}
+    .step small{display:block; color:var(--muted); font-size:12px}
+    .step .t{color:var(--muted); font-size:12px}
+    .step.live .dot{background:rgba(255,212,0,.14); border-color:rgba(255,212,0,.4)}
+    .step.live .dot svg{color:var(--highlight)}
+    .hero-stats{display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line2)}
+    .hero-stats div{padding:16px; text-align:center}
+    .hero-stats div + div{border-left:1px solid var(--line2)}
+    .hero-stats strong{display:block; font-size:15px; background:var(--brand-grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .hero-stats span{font-size:12px; color:var(--muted)}
 
-    .cta{
-      display:flex; gap:12px; flex-wrap:wrap;
-      margin-top:22px;
-    }
-
-    /* Cards */
-    .card{
-      background: var(--panel);
-      border:1px solid var(--line2);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow2);
-    }
-    .card-inner{padding:22px}
-    .card-title{
-      display:flex; align-items:center; justify-content:space-between;
-      margin:0 0 10px;
-      gap:10px;
-    }
-    .card-title h2{
-      margin:0; font-size:18px;
-      letter-spacing:.02em;
-    }
-    .badge{
-      font-size:11px;
-      padding:7px 10px;
-      border-radius:999px;
-      border:1px solid var(--line2);
-      background: rgba(255,255,255,.03);
-      color:rgba(234,240,255,.74);
-      white-space:nowrap;
-    }
-    .list{
-      margin:10px 0 0;
-      padding:0;
-      list-style:none;
-      display:flex; flex-direction:column; gap:10px;
-      color:rgba(154,164,178,.98);
-      font-size:13px;
-      line-height:1.5;
-    }
-    .li{
-      display:flex; gap:10px; align-items:flex-start;
-    }
-    .check{
-      width:18px; height:18px; margin-top:1px;
-      border-radius:6px;
-      background: rgba(255,212,0,.14);
-      border:1px solid rgba(255,212,0,.25);
-      display:grid; place-items:center;
-      color:var(--yellow);
-      font-weight:900;
-      font-size:12px;
-      flex:0 0 auto;
-    }
-
-    /* Section wrapper */
-    .section{
-      padding:34px 0;
-      position:relative;
-    }
+    /* ---------- SECCIONES ---------- */
+    .section{padding:80px 0; position:relative}
+    .section.alt{background:linear-gradient(180deg, rgba(46,167,255,.04), rgba(255,255,255,0)); border-top:1px solid var(--line2)}
     .section.alt::before{
-      content:"";
-      position:absolute;
-      inset:-14px 0 -14px 0;
-      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0));
-      pointer-events:none;
-      border-top:1px solid rgba(255,255,255,.06);
-      border-bottom:1px solid rgba(255,255,255,.06);
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background-image:radial-gradient(rgba(124,200,255,.16) 1px, transparent 1px); background-size:26px 26px;
+      -webkit-mask-image:linear-gradient(180deg, #000, transparent 70%); mask-image:linear-gradient(180deg, #000, transparent 70%);
     }
     .section > .container{position:relative}
+    .reveal{opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay:var(--rd,0s)}
+    .reveal.in{opacity:1; transform:none}
+    .section-head{max-width:720px; margin-bottom:36px}
+    .section-head h2{margin:10px 0 12px; font-size:clamp(26px, 3.2vw, 34px); letter-spacing:-.015em; line-height:1.15}
+    .section-head p{margin:0; color:var(--muted); font-size:16px; line-height:1.65}
 
-    .section-head{
-      display:flex; align-items:flex-end; justify-content:space-between;
-      gap:18px; flex-wrap:wrap;
-      margin-bottom:16px;
-    }
-    .section-head h3{
-      margin:0;
-      font-size:24px;
-      letter-spacing:-.01em;
-    }
-    .section-head p{
-      margin:0;
-      max-width:70ch;
-      color:rgba(154,164,178,.96);
-      line-height:1.6;
-      font-size:14px;
-    }
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+    .grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
 
-    /* Grid blocks */
-    .grid-3{
-      display:grid; grid-template-columns: repeat(3, 1fr);
-      gap:16px;
+    .tile, .signal, .phase, .case{position:relative; isolation:isolate}
+    .tile{
+      padding:22px; border-radius:18px; border:1px solid var(--line2);
+      background:linear-gradient(180deg, rgba(14,34,84,.55), rgba(9,22,56,.35));
+      transition:border-color .25s, transform .25s, box-shadow .25s;
     }
-    .grid-2{
-      display:grid; grid-template-columns: repeat(2, 1fr);
-      gap:16px;
+    /* Brillo que sigue al cursor */
+    .tile::before, .case::before{
+      content:""; position:absolute; inset:0; border-radius:inherit; z-index:-1; opacity:0; transition:opacity .3s;
+      background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%), rgba(46,167,255,.16), rgba(255,212,0,.06) 40%, transparent 65%);
     }
-    .mini{
-      padding:18px;
-      background: var(--panel2);
-      border:1px solid var(--line2);
-      border-radius: 18px;
-      box-shadow: 0 10px 28px rgba(0,0,0,.22);
+    .tile:hover::before, .case:hover::before{opacity:1}
+    .tile:hover{border-color:var(--accent-line); transform:translateY(-4px); box-shadow:0 18px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(46,167,255,.15)}
+    .tile:hover .icon{background:var(--yellow-soft); border-color:var(--yellow-line); color:var(--highlight)}
+    .tile h3{margin:14px 0 8px; font-size:17px}
+    .tile p{margin:0; color:var(--muted); font-size:14px; line-height:1.6}
+    .icon{
+      width:40px; height:40px; border-radius:12px; display:grid; place-items:center;
+      background:var(--accent-soft); border:1px solid var(--accent-line); color:var(--accent);
+      transition:background .25s, border-color .25s, color .25s;
     }
-    .mini h4{
-      margin:0 0 8px;
-      font-size:15px;
-      letter-spacing:.01em;
-    }
-    .mini p{
-      margin:0;
-      color:rgba(154,164,178,.96);
-      font-size:13px;
-      line-height:1.55;
-    }
-    .mini ul{margin:10px 0 0; padding-left:18px; color:rgba(154,164,178,.96); font-size:13px}
-    .mini li{margin:6px 0}
+    .icon svg{width:20px; height:20px}
+    .chips{margin-top:14px; display:flex; flex-wrap:wrap; gap:6px}
+    .chip{font-size:12px; padding:5px 10px; border-radius:999px; border:1px solid var(--line2); background:rgba(255,255,255,.03); color:rgba(234,240,255,.78)}
 
-    /* Service cards */
-    .service{
-      padding:18px;
-      border-radius: 18px;
-      border:1px solid rgba(255,255,255,.08);
-      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
-      box-shadow: 0 14px 38px rgba(0,0,0,.26);
-      position:relative;
-      overflow:hidden;
+    .group-head{display:flex; align-items:center; gap:12px; margin:8px 0 16px}
+    .group-head h3{margin:0; font-size:15px; letter-spacing:.06em; text-transform:uppercase; color:rgba(234,240,255,.82)}
+    .group-head::after{content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(46,167,255,.5), rgba(255,212,0,.35), transparent)}
+    .group + .group{margin-top:44px}
+    .tile.featured{
+      grid-column:span 2;
+      background:
+        radial-gradient(600px 220px at 0% 0%, rgba(46,167,255,.16), transparent 70%),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+      border-color:var(--accent-line);
     }
-    .service::before{
-      content:"";
-      position:absolute;
-      width:420px; height:220px;
-      right:-260px; top:-140px;
-      background: radial-gradient(circle at 30% 40%, rgba(255,212,0,.16), transparent 55%),
-                  radial-gradient(circle at 60% 60%, rgba(46,167,255,.14), transparent 55%);
-      transform: rotate(18deg);
-      pointer-events:none;
-    }
-    .service h4{margin:0 0 8px; font-size:16px}
-    .service p{margin:0; color:rgba(154,164,178,.96); font-size:13px; line-height:1.55}
-    .service .meta{
-      margin-top:12px;
-      display:flex; flex-wrap:wrap; gap:8px;
-    }
-    .chip{
-      font-size:11px;
-      padding:7px 10px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.08);
-      background: rgba(255,255,255,.03);
-      color:rgba(234,240,255,.72);
-    }
+    .tile.featured h3{font-size:20px}
+    .tile.featured p{font-size:15px; max-width:62ch}
+    .new{margin-left:8px; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); background:var(--highlight); padding:3px 7px; border-radius:6px; vertical-align:middle}
 
-    /* Case cards */
-    .case{
-      padding:18px;
-      border-radius: 18px;
-      border:1px solid rgba(255,255,255,.08);
-      background: rgba(14,19,38,.62);
-      box-shadow: 0 14px 38px rgba(0,0,0,.22);
-    }
-    .case h4{margin:0 0 8px; font-size:16px}
-    .case p{margin:0; color:rgba(154,164,178,.96); font-size:13px; line-height:1.55}
-    .case .results{
-      margin-top:12px;
-      display:flex; flex-wrap:wrap; gap:10px;
-    }
-    .metric{
-      padding:8px 10px;
-      border-radius:14px;
-      border:1px solid rgba(255,255,255,.08);
-      background: rgba(255,255,255,.03);
-      font-size:12px;
-      color:rgba(234,240,255,.78);
-    }
 
-    /* Contact */
-    .contact-card{
-      display:grid;
-      grid-template-columns: 1fr .9fr;
-      gap:16px;
-      align-items:stretch;
+    /* ================= SOLUCIONES: CONSOLA ================= */
+    .sol-strip{display:flex; flex-wrap:wrap; gap:10px 28px; margin:-8px 0 28px; font:12px var(--mono); color:var(--muted); letter-spacing:.06em}
+    .sol-strip b{color:var(--text); font-weight:700}
+    .sol-strip .live{display:inline-flex; align-items:center; gap:8px; color:var(--highlight)}
+    .sol-strip .live::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--highlight); box-shadow:0 0 0 0 rgba(255,212,0,.6); animation:pulse 1.8s ease-out infinite}
+
+    .console{
+      position:relative; display:grid; grid-template-columns:300px 1fr; border-radius:24px; overflow:hidden;
+      background:linear-gradient(160deg, rgba(12,30,76,.75), rgba(5,12,32,.85));
+      border:1px solid rgba(46,167,255,.25);
+      box-shadow:0 40px 100px rgba(0,0,0,.5), 0 0 80px rgba(46,167,255,.10), inset 0 1px 0 rgba(255,255,255,.06);
     }
-    .contact-card .left{
-      padding:22px;
+    /* esquinas tipo HUD */
+    .console .corner{position:absolute; width:22px; height:22px; border:2px solid var(--highlight); z-index:3; pointer-events:none; opacity:.85}
+    .console .c1{top:10px; left:10px; border-right:none; border-bottom:none; border-radius:6px 0 0 0}
+    .console .c2{top:10px; right:10px; border-left:none; border-bottom:none; border-radius:0 6px 0 0}
+    .console .c3{bottom:10px; left:10px; border-right:none; border-top:none; border-radius:0 0 0 6px}
+    .console .c4{bottom:10px; right:10px; border-left:none; border-top:none; border-radius:0 0 6px 0}
+
+    .rail{padding:34px 18px 24px; border-right:1px solid var(--line2); background:rgba(3,8,23,.35); display:flex; flex-direction:column; gap:10px}
+    .rail-label{font:11px var(--mono); letter-spacing:.18em; color:rgba(234,240,255,.45); margin:0 8px 6px}
+    .tab{
+      position:relative; text-align:left; width:100%; cursor:pointer; overflow:hidden;
+      padding:16px 16px 18px; border-radius:16px; border:1px solid transparent; background:transparent; color:var(--text);
+      font:inherit; transition:background .3s, border-color .3s, transform .2s;
     }
-    .contact-card .right{
-      padding:22px;
-      border-left:1px solid rgba(255,255,255,.06);
-      background: rgba(255,255,255,.02);
-      border-radius: 0 20px 20px 0;
+    .tab:hover{background:rgba(255,255,255,.04)}
+    .tab .num{font:700 12px var(--mono); color:rgba(234,240,255,.4); letter-spacing:.1em}
+    .tab .name{display:block; margin-top:6px; font-size:17px; font-weight:700; line-height:1.25}
+    .tab .meta{display:block; margin-top:4px; font-size:12px; color:var(--muted)}
+    .tab .bar{position:absolute; left:16px; right:16px; bottom:8px; height:2px; background:rgba(255,255,255,.06); border-radius:2px; overflow:hidden; opacity:0}
+    .tab .bar i{display:block; height:100%; width:0; background:var(--brand-grad)}
+    .tab[aria-selected="true"]{
+      background:linear-gradient(120deg, rgba(46,167,255,.16), rgba(255,212,0,.06));
+      border-color:rgba(46,167,255,.35); box-shadow:0 0 30px rgba(46,167,255,.12);
     }
-    .contact-card .right .pill{
-      display:inline-block;
-      margin-top:10px;
+    .tab[aria-selected="true"] .num{color:var(--highlight)}
+    .tab[aria-selected="true"] .bar{opacity:1}
+    .tab[aria-selected="true"]::before{
+      content:""; position:absolute; left:0; top:14px; bottom:14px; width:3px; border-radius:3px; background:var(--brand-grad);
+      box-shadow:0 0 14px rgba(46,167,255,.8);
     }
+    .rail-foot{margin-top:auto; padding:14px 8px 0; font:11px var(--mono); color:rgba(234,240,255,.4); line-height:1.7}
+
+    .stage{position:relative; padding:34px 34px 30px; min-height:560px}
+    /* línea de escaneo */
+    .stage::after{
+      content:""; position:absolute; left:0; right:0; height:120px; top:-120px; pointer-events:none;
+      background:linear-gradient(180deg, transparent, rgba(46,167,255,.07), transparent);
+      animation:scan 7s linear infinite;
+    }
+    @keyframes scan{to{top:100%}}
+    .panel[hidden]{display:none}
+    .panel-head{display:grid; grid-template-columns:1fr 260px; gap:28px; align-items:center; margin-bottom:26px}
+    .mod{font:12px var(--mono); letter-spacing:.14em; color:var(--accent)}
+    .mod b{color:var(--highlight); font-weight:700}
+    .panel-head h3{margin:10px 0 10px; font-size:clamp(26px, 3vw, 36px); line-height:1.1; letter-spacing:-.02em}
+    .panel-head p{margin:0; color:var(--muted); font-size:15px; line-height:1.65; max-width:54ch}
+    .viz{position:relative; height:180px; border-radius:18px; border:1px solid var(--line2); background:rgba(3,8,23,.55); overflow:hidden}
+    .viz::before{content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(46,167,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(46,167,255,.08) 1px, transparent 1px); background-size:20px 20px}
+    .viz svg{position:absolute; inset:0; width:100%; height:100%}
+
+    /* Radar (seguridad) */
+    .radar-sweep{position:absolute; width:150px; height:150px; left:50%; top:50%; margin:-75px 0 0 -75px; border-radius:50%;
+      background:conic-gradient(from 0deg, rgba(46,167,255,.55), rgba(46,167,255,0) 70deg, transparent 360deg); animation:rot 3.2s linear infinite}
+    .blip{animation:blip 3.2s ease-out infinite}
+    @keyframes blip{0%,100%{opacity:.15} 10%{opacity:1}}
+    /* Pipeline (devops) */
+    .flow{stroke-dasharray:6 10; animation:dash 1.2s linear infinite}
+    @keyframes dash{to{stroke-dashoffset:-32}}
+    .packet{animation:travel 2.8s cubic-bezier(.6,0,.4,1) infinite}
+    @keyframes travel{0%{transform:translateX(0); opacity:0} 8%{opacity:1} 92%{opacity:1} 100%{transform:translateX(196px); opacity:0}}
+    /* Red neuronal (IA) */
+    .neuron{animation:neuron 2.4s ease-in-out infinite; animation-delay:var(--nd,0s); transform-box:fill-box; transform-origin:center}
+    @keyframes neuron{0%,100%{opacity:.45; transform:scale(1)} 50%{opacity:1; transform:scale(1.35)}}
+    .synapse{stroke-dasharray:4 120; animation:fire 2.4s linear infinite; animation-delay:var(--nd,0s)}
+    @keyframes fire{from{stroke-dashoffset:124} to{stroke-dashoffset:0}}
+
+    .svc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    .svc{
+      position:relative; isolation:isolate; padding:18px; border-radius:16px; border:1px solid var(--line2);
+      background:linear-gradient(180deg, rgba(14,34,84,.5), rgba(6,15,40,.4));
+      transition:border-color .25s, transform .25s, box-shadow .25s;
+      opacity:0; transform:translateY(14px);
+    }
+    .panel.show .svc{animation:svcIn .55s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(var(--i) * 70ms)}
+    @keyframes svcIn{to{opacity:1; transform:none}}
+    .svc::before{
+      content:""; position:absolute; inset:0; border-radius:inherit; z-index:-1; opacity:0; transition:opacity .3s;
+      background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%), rgba(46,167,255,.18), rgba(255,212,0,.06) 40%, transparent 65%);
+    }
+    .svc:hover::before{opacity:1}
+    .svc:hover{border-color:var(--accent-line); box-shadow:0 16px 36px rgba(0,0,0,.35)}
+    .svc-top{display:flex; align-items:center; gap:12px}
+    .svc .icon{width:36px; height:36px; border-radius:10px; flex:0 0 auto}
+    .svc .icon svg{width:18px; height:18px}
+    .svc:hover .icon{background:var(--yellow-soft); border-color:var(--yellow-line); color:var(--highlight)}
+    .svc h4{margin:0; font-size:15px; line-height:1.3}
+    .svc p{margin:12px 0 0; color:var(--muted); font-size:13.5px; line-height:1.6}
+    .svc .chips{margin-top:12px}
+    .svc .chip{font-size:11px; padding:4px 9px}
+
+    @media (max-width: 1100px){
+      .svc-grid{grid-template-columns:repeat(2,1fr)}
+      .panel-head{grid-template-columns:1fr}
+      .viz{height:150px}
+    }
+    @media (max-width: 860px){
+      .console{grid-template-columns:1fr}
+      .rail{flex-direction:row; overflow-x:auto; border-right:none; border-bottom:1px solid var(--line2); padding:26px 14px 14px; scroll-snap-type:x mandatory}
+      .rail-label, .rail-foot{display:none}
+      .tab{flex:0 0 74%; scroll-snap-align:start}
+      .stage{padding:24px 18px; min-height:0}
+    }
+    @media (max-width: 640px){ .svc-grid{grid-template-columns:1fr} }
+    @media (prefers-reduced-motion: reduce){ .svc{opacity:1; transform:none} }
+
+
+    /* ================= CONTACTO + FORMULARIO ================= */
+    .contact{grid-template-columns:.85fr 1.15fr}
+    .contact .left > .inner{position:sticky; top:96px}
+    .steps{list-style:none; margin:22px 0 0; padding:0; display:grid; gap:14px}
+    .steps li{display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:start; font-size:14px; color:var(--muted)}
+    .steps b{display:block; color:var(--text); font-size:15px; margin-bottom:2px}
+    .steps .n{width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font:700 13px var(--mono); color:var(--highlight); background:var(--yellow-soft); border:1px solid var(--yellow-line)}
+    .alt-contact{margin-top:26px; padding-top:20px; border-top:1px dashed var(--line2)}
+    .alt-contact p{margin:0 0 12px; font-size:13px; color:var(--muted)}
+
+    .form{display:grid; gap:16px}
+    .form .row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    .field{display:grid; gap:6px}
+    .field label, .field legend{font-size:13px; font-weight:600; color:rgba(234,240,255,.9); padding:0}
+    .field label small, .field legend small{font-weight:400; color:var(--muted)}
+    .input{
+      width:100%; font:inherit; font-size:14px; color:var(--text);
+      background:rgba(3,8,23,.55); border:1px solid var(--line); border-radius:12px; padding:12px 14px;
+      transition:border-color .2s, box-shadow .2s, background .2s;
+    }
+    .input::placeholder{color:rgba(163,173,189,.6)}
+    .input:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(46,167,255,.18); background:rgba(3,8,23,.75)}
+    textarea.input{resize:vertical; min-height:90px; line-height:1.5}
+    select.input{appearance:none; background-image:linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position:calc(100% - 18px) 52%, calc(100% - 13px) 52%; background-size:5px 5px; background-repeat:no-repeat; padding-right:36px}
+    select.input option{background:#0B1E4A}
+    .input.invalid{border-color:#FF6B6B; box-shadow:0 0 0 3px rgba(255,107,107,.15)}
+    fieldset.field{border:none; margin:0; padding:0; min-width:0}
+    .opt-group{margin-top:6px}
+    .opt-group span.g{display:block; font:11px var(--mono); letter-spacing:.12em; color:rgba(234,240,255,.45); margin:8px 0 8px}
+    .opts{display:flex; flex-wrap:wrap; gap:8px}
+    .opt input{position:absolute; opacity:0; pointer-events:none}
+    .opt span{
+      display:inline-flex; align-items:center; gap:6px; cursor:pointer; user-select:none;
+      font-size:12.5px; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:rgba(234,240,255,.8);
+      transition:all .2s;
+    }
+    .opt span:hover{border-color:var(--accent-line)}
+    .opt input:checked + span{background:linear-gradient(100deg, rgba(46,167,255,.25), rgba(255,212,0,.18)); border-color:var(--highlight); color:var(--text)}
+    .opt input:checked + span::before{content:"✓"; color:var(--highlight); font-weight:700}
+    .opt input:focus-visible + span{outline:2px solid var(--accent); outline-offset:2px}
+    .err{display:none; font-size:12px; color:#FF8A8A}
+    .err.show{display:block}
+    .consent{font-size:12px; color:var(--muted); line-height:1.5; margin:0}
+    .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+    .form .btn.primary{width:100%; padding:15px 20px; font-size:16px}
+    .form .btn[disabled]{opacity:.7; cursor:progress}
+    .spinner{width:16px; height:16px; border-radius:50%; border:2px solid rgba(4,18,31,.3); border-top-color:#04121F; animation:rot .7s linear infinite; display:none}
+    .sending .spinner{display:inline-block}
+    .form-status{font-size:13px; margin:0}
+    .form-status.error{color:#FF8A8A}
+
+    .success{display:none; text-align:center; padding:28px 10px}
+    .success.show{display:block; animation:intro .6s ease forwards}
+    .success .ok{width:64px; height:64px; margin:0 auto 16px; border-radius:50%; display:grid; place-items:center; background:var(--yellow-soft); border:1px solid var(--yellow-line); color:var(--highlight)}
+    .success .ok svg{width:30px; height:30px}
+    .contact .right .success h3{margin:0 0 8px; font-size:22px}
+    .success p{margin:0 auto 20px; color:var(--muted); max-width:44ch; line-height:1.6}
+
+    @media (max-width: 980px){ .contact{grid-template-columns:1fr} }
+    @media (max-width: 640px){ .form .row{grid-template-columns:1fr} .contact .left, .contact .right{padding:24px 18px} }
+
+    /* Problemas */
+    .signal{padding:22px; border-radius:18px; border:1px solid var(--line2); background:var(--panel2)}
+    .signal h3{margin:0 0 12px; font-size:16px}
+    .checklist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+    .checklist li{display:flex; gap:10px; color:var(--muted); font-size:14px; line-height:1.55}
+    .checklist svg{width:18px; height:18px; flex:0 0 auto; margin-top:2px; color:var(--accent)}
+    .signal-cta{margin-top:24px; display:flex; flex-wrap:wrap; align-items:center; gap:14px; color:var(--muted); font-size:15px}
+
+    /* Proceso */
+    .process{counter-reset:p}
+    .phase{position:relative; padding:22px; border-radius:18px; border:1px solid var(--line2); background:var(--panel2)}
+    .phase::before{
+      counter-increment:p; content:"0" counter(p);
+      font:700 28px var(--mono); letter-spacing:.02em;
+      background:var(--brand-grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .phase h3{margin:10px 0 8px; font-size:17px}
+    .phase p{margin:0; color:var(--muted); font-size:14px; line-height:1.6}
+    .phase .out{margin-top:14px; padding-top:12px; border-top:1px dashed var(--line2); font-size:13px; color:rgba(234,240,255,.82)}
+    .phase .out b{color:var(--highlight); font-weight:600}
+
+    /* Casos */
+    .case{display:flex; flex-direction:column; padding:22px; border-radius:18px; border:1px solid var(--line2); background:var(--panel); transition:border-color .25s, transform .25s}
+    .case:hover{border-color:var(--yellow-line); transform:translateY(-3px)}
+    .case .tag{font-size:12px; color:var(--highlight); font-weight:600; letter-spacing:.04em}
+    .case h3{margin:8px 0 12px; font-size:17px; line-height:1.3}
+    .case dl{margin:0; display:grid; gap:10px; font-size:14px}
+    .case dt{font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:rgba(234,240,255,.55)}
+    .case dd{margin:2px 0 0; color:var(--muted); line-height:1.55}
+    .case .results{margin-top:auto; padding-top:16px; display:flex; flex-wrap:wrap; gap:8px}
+    .metric{padding:6px 10px; border-radius:10px; border:1px solid var(--accent-line); background:var(--accent-soft); font-size:12px; font-weight:600; color:var(--text)}
+
+    .grad{font-style:normal; background:var(--brand-grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .stack{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+
+    /* Contacto */
+    .contact{display:grid; grid-template-columns:1.1fr .9fr; overflow:hidden; position:relative;
+      background:radial-gradient(700px 300px at 0% 0%, rgba(46,167,255,.16), transparent 60%), radial-gradient(600px 300px at 100% 100%, rgba(255,212,0,.1), transparent 60%), var(--panel);
+      border-color:rgba(46,167,255,.22)}
+    .contact .left{padding:32px}
+    .contact .left h2{margin:10px 0 12px; font-size:clamp(26px, 3vw, 32px); letter-spacing:-.015em; line-height:1.15}
+    .contact .right{padding:32px; border-left:1px solid var(--line2); background:rgba(255,255,255,.02)}
+    .contact .right h3{margin:0 0 14px; font-size:15px}
+    .contact-meta{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13px; color:var(--muted)}
+    .contact-meta span{display:inline-flex; gap:6px; align-items:center}
+    .contact-meta svg{width:15px; height:15px}
 
     /* Footer */
-    footer{
-      margin-top:30px;
-      padding:26px 0 34px;
-      border-top:1px solid rgba(255,255,255,.08);
-      color:rgba(154,164,178,.96);
-      font-size:12px;
-    }
-    .footer-row{
-      display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
-      align-items:flex-start;
-    }
-    .footer-row strong{color:rgba(234,240,255,.82)}
-    .footer-slogan{
-      margin-top:10px;
-      letter-spacing:.16em;
-      text-transform:uppercase;
-      color:rgba(234,240,255,.55);
-      font-size:12px;
-    }
+    footer{padding:32px 0 40px; border-top:1px solid var(--line2); color:var(--muted); font-size:13px}
+    .footer-row{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; align-items:flex-start}
+    .footer-row strong{color:var(--text)}
+    .footer-slogan{margin-top:8px; letter-spacing:.16em; text-transform:uppercase; font-size:11px; color:rgba(234,240,255,.5)}
+    .footer-links{display:flex; gap:16px; flex-wrap:wrap}
+    .footer-links a:hover{color:var(--text)}
 
-    /* Mobile */
+
+    /* ---------- RESPONSIVE ---------- */
     @media (max-width: 980px){
-      .hero{grid-template-columns:1fr}
-      .headline{font-size:40px}
-      .menu{display:none}
-      .grid-3{grid-template-columns:1fr}
-      .grid-2{grid-template-columns:1fr}
-      .contact-card{grid-template-columns:1fr}
-      .contact-card .right{border-left:none; border-top:1px solid rgba(255,255,255,.06); border-radius: 0 0 20px 20px}
+      .hero{grid-template-columns:1fr; gap:36px; padding:48px 0 64px}
+      .hero-wrap{min-height:auto}
+      .grid-floor{height:30%}
+      .grid-3, .grid-4{grid-template-columns:repeat(2,1fr)}
+      .contact{grid-template-columns:1fr}
+      .contact .right{border-left:none; border-top:1px solid var(--line2)}
+      .burger{display:inline-flex}
+      .tile.featured{grid-column:span 2}
+      .menu{
+        display:none; position:absolute; left:0; right:0; top:100%;
+        flex-direction:column; align-items:stretch; gap:0; padding:8px 16px 16px;
+        background:rgba(7,10,18,.97); border-bottom:1px solid var(--line2);
+      }
+      .menu.open{display:flex}
+      .menu a{padding:14px 12px; font-size:16px}
+      .nav-cta .btn{display:none}
+    }
+    @media (max-width: 640px){
+      .grid-2, .grid-3, .grid-4{grid-template-columns:1fr}
+      .tile.featured{grid-column:auto}
+      .section{padding:60px 0}
+      .brand-title span{display:none}
+      .hero-stats strong{font-size:14px}
+      .cta .btn{flex:1 1 100%}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *, *::before, *::after{transition:none !important; animation:none !important}
+      .intro, .reveal{opacity:1 !important; transform:none !important; filter:none !important}
     }
   </style>
 </head>
 
 <body>
-  <!-- NAV -->
-  <div class="nav">
-    <div class="nav-inner">
-      <div class="brand">
-        <img src="assets/logo.jpg?v=3" alt="Zviazok Solutions" class="logo-img">
-        <div class="brand-title">
-          <strong>ZVIAZOK SOLUTIONS</strong>
-          <span>Software & Cloud Consulting</span>
-        </div>
-      </div>
+  <a class="skip" href="#main">Saltar al contenido</a>
 
-      <div class="menu">
-        <a href="#servicios">Servicios</a>
-        <a href="#problemas">Problemas</a>
+  <!-- Íconos reutilizables -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 6.5 19h11z"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M2 13v3M22 13v3"/><circle cx="12" cy="3" r="1"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+    <symbol id="i-migrate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="8" height="16" rx="1.5"/><path d="M5 8h2M5 12h2"/><path d="M13 12h8M18 9l3 3-3 3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Zviazok Solutions, inicio">
+        <img src="assets/logo.jpg?v=4" alt="" class="logo-img" width="40" height="40">
+        <div class="brand-title">
+          <strong>ZVIAZOK</strong>
+          <span>Software &amp; Cloud Consulting</span>
+        </div>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#soluciones">Soluciones</a>
+        <a href="#resolvemos">Qué resolvemos</a>
+        <a href="#proceso">Cómo trabajamos</a>
         <a href="#casos">Casos</a>
         <a href="#sobre">Sobre</a>
-        <a href="#contacto">Contacto</a>
-      </div>
+      </nav>
 
-      <a class="btn primary" href="#contacto">Hablemos</a>
+      <div class="nav-cta">
+        <a class="btn primary small" href="#contacto">Hablemos</a>
+        <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+          <svg width="22" height="22"><use href="#i-menu"/></svg>
+        </button>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <div class="container">
+  <main id="main">
     <!-- HERO -->
-    <section class="hero">
-      <div class="hero-left">
-        <div class="kicker">Software · Cloud · DevOps</div>
-        <h1 class="headline">Conectamos sistemas.<br>Diseñamos soluciones para producción real.</h1>
-
-        <p class="sub">
-          Somos una consultora de software, cloud y DevOps. Diseñamos e integramos tecnología
-          para que los sistemas funcionen mejor y el negocio crezca con confianza.
-        </p>
-
-        <div class="slogan">Connecting systems. Empowering business.</div>
-
-        <div class="pills">
-          <span class="pill">Software & Integraciones</span>
-          <span class="pill">Cloud Architecture</span>
-          <span class="pill">DevOps & CI/CD</span>
-          <span class="pill">Infrastructure as Code</span>
-          <span class="pill">Observabilidad</span>
-        </div>
-
-        <div class="cta">
-          <a class="btn primary" href="https://wa.me/5493764236493" target="_blank" rel="noreferrer">WhatsApp</a>
-          <a class="btn" href="mailto:zviazoksolutions@gmail.com">Email</a>
-          <a class="btn" href="#servicios">Ver servicios</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-inner">
-          <div class="card-title">
-            <h2>Enfoque</h2>
-            <span class="badge">Operable · Escalable · Seguro</span>
-          </div>
-
-          <p class="sub" style="margin:0 0 10px">
-            Diseñamos soluciones técnicas que funcionan hoy y escalan mañana, con foco en estabilidad,
-            seguridad y costos controlados.
+    <section class="hero-wrap" id="top">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div class="hero-glow b"></div><div class="hero-glow y"></div>
+      <div class="grid-floor"></div>
+      <div class="hero-fade"></div>
+      <div class="container">
+      <div class="hero">
+        <div>
+          <div class="kicker intro" style="--d:.1s">Cloud · DevOps · IA &amp; Automatización</div>
+          <h1 class="headline intro" style="--d:.25s">Infraestructura cloud que <em>no te quita el sueño.</em></h1>
+          <p class="sub intro" style="--d:.45s">
+            Diseñamos, modernizamos y automatizamos tu plataforma en la nube, y sumamos IA donde genera
+            valor real: despliegues predecibles, procesos sin tareas manuales y costos bajo control.
           </p>
 
-          <div class="list">
-            <div class="li"><div class="check">✓</div><div>Arquitecturas escalables con criterios de producción</div></div>
-            <div class="li"><div class="check">✓</div><div>Automatización real para reducir riesgo y retrabajo</div></div>
-            <div class="li"><div class="check">✓</div><div>Infraestructura confiable, observable y documentada</div></div>
+          <div class="cta intro" style="--d:.6s">
+            <a class="btn primary" href="#contacto">
+              Agendá un diagnóstico sin cargo
+              <svg><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn" href="#casos">Ver casos</a>
+          </div>
+
+          <div class="trust intro" style="--d:.75s">
+            <span><svg><use href="#i-award"/></svg>Buenas prácticas AWS Well-Architected</span>
+            <span><svg><use href="#i-check"/></svg>Infraestructura como código</span>
+            <span><svg><use href="#i-pin"/></svg>Remoto · Argentina y LATAM</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta: muestra el "cómo" en lugar de prometerlo -->
+        <div class="card hero-card intro" style="--d:.5s" aria-label="Ejemplo de pipeline de despliegue">
+          <div class="term-bar"><i></i><i></i><i></i><span>deploy · production</span></div>
+          <div class="progress"><i id="prog"></i></div>
+          <ol class="pipeline" id="pipe">
+            <li class="step">
+              <span class="dot"><svg><use href="#i-check"/></svg></span>
+              <div><b>Validación</b><small>lint · tests · terraform plan</small></div>
+              <span class="t">42s</span>
+            </li>
+            <li class="step">
+              <span class="dot"><svg><use href="#i-check"/></svg></span>
+              <div><b>Seguridad</b><small>escaneo de imágenes · secretos · IAM</small></div>
+              <span class="t">31s</span>
+            </li>
+            <li class="step">
+              <span class="dot"><svg><use href="#i-check"/></svg></span>
+              <div><b>Despliegue</b><small>OIDC sin access keys · blue/green</small></div>
+              <span class="t">1m 48s</span>
+            </li>
+            <li class="step live">
+              <span class="dot"><svg><use href="#i-check"/></svg></span>
+              <div><b>Monitoreo</b><small>health checks · alarmas · rollback automático</small></div>
+              <span class="t">live</span>
+            </li>
+          </ol>
+          <div class="hero-stats">
+            <div><strong>IaC</strong><span>100% versionada</span></div>
+            <div><strong>Multi-env</strong><span>dev · qa · prod</span></div>
+            <div><strong>Handover</strong><span>documentado</span></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- SOLUCIONES -->
+    <section id="soluciones" class="section alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Soluciones</div>
+          <h2>Tecnología que protege, escala y <em class="grad">trabaja por vos</em></h2>
+          <p>Tres capacidades que se integran: una base cloud segura, una plataforma que entrega rápido y sin errores, e inteligencia artificial que automatiza tu operación.</p>
+        </div>
+
+        <div class="sol-strip reveal">
+          <span><b>16</b> soluciones</span>
+          <span><b>3</b> módulos integrados</span>
+          <span><b>AWS</b>-first · seguridad por defecto</span>
+          <span class="live">operando en producción</span>
+        </div>
+
+        <div class="console reveal">
+          <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+          <div class="rail" role="tablist" aria-label="Módulos de soluciones">
+            <div class="rail-label">// SELECCIONÁ UN MÓDULO</div>
+          <button class="tab" role="tab" id="t-cloud" aria-controls="p-cloud" aria-selected="true" tabindex="0">
+            <span class="num">01</span>
+            <span class="name">Cloud, modernización y seguridad</span>
+            <span class="meta">6 soluciones</span>
+            <span class="bar"><i></i></span>
+          </button>
+          <button class="tab" role="tab" id="t-devops" aria-controls="p-devops" aria-selected="false" tabindex="-1">
+            <span class="num">02</span>
+            <span class="name">DevOps y plataforma</span>
+            <span class="meta">4 soluciones</span>
+            <span class="bar"><i></i></span>
+          </button>
+          <button class="tab" role="tab" id="t-ia" aria-controls="p-ia" aria-selected="false" tabindex="-1">
+            <span class="num">03</span>
+            <span class="name">IA y automatización</span>
+            <span class="meta">6 soluciones</span>
+            <span class="bar"><i></i></span>
+          </button>
+            <div class="rail-foot">STATUS: <span style="color:var(--highlight)">ONLINE</span><br>REGION: LATAM<br>MODE: SECURE-BY-DEFAULT</div>
+          </div>
+
+          <div class="stage">
+          <div class="panel show" id="p-cloud" role="tabpanel" aria-labelledby="t-cloud">
+            <div class="panel-head">
+              <div>
+                <div class="mod">MÓDULO <b>01</b> // CLOUD · SECURITY</div>
+                <h3>Una base cloud blindada y lista para crecer</h3>
+                <p>Arquitectura, migración y seguridad para que tu plataforma sea resiliente, cumpla buenas prácticas y no tenga sorpresas en la factura.</p>
+              </div>
+              <div class="viz" aria-hidden="true">
+                <div class="radar-sweep"></div>
+                <svg viewBox="0 0 260 180" preserveAspectRatio="xMidYMid meet">
+                  <g fill="none" stroke="rgba(46,167,255,.35)"><circle cx="130" cy="90" r="25"/><circle cx="130" cy="90" r="50"/><circle cx="130" cy="90" r="75"/><path d="M55 90h150M130 15v150" stroke-dasharray="3 5"/></g>
+                  <circle class="blip" cx="168" cy="58" r="4" fill="#FFD400" style="animation-delay:.4s"/>
+                  <circle class="blip" cx="92" cy="122" r="3.5" fill="#2EA7FF" style="animation-delay:1.9s"/>
+                  <circle class="blip" cx="180" cy="128" r="3" fill="#FFD400" style="animation-delay:2.6s"/>
+                  <path d="M130 74l14 5v10c0 9-6 14-14 17-8-3-14-8-14-17V79z" fill="rgba(6,16,42,.9)" stroke="#FFD400" stroke-width="2"/>
+                  <path d="m124 90 5 5 8-9" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="10" y="170" fill="rgba(234,240,255,.45)" font-family="monospace" font-size="9">THREATS BLOCKED · ACCESS: LEAST PRIVILEGE</text>
+                </svg>
+              </div>
+            </div>
+            <div class="svc-grid">
+              <article class="svc" style="--i:0">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-cloud"/></svg></div><h4>Arquitectura Cloud en AWS</h4></div>
+                <p>Plataformas con alta disponibilidad, redes segmentadas y multi-cuenta con AWS Organizations.</p>
+                <div class="chips"><span class="chip">Well-Architected</span><span class="chip">VPC</span><span class="chip">Multi-cuenta</span></div>
+              </article>
+              <article class="svc" style="--i:1">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-migrate"/></svg></div><h4>Migración y modernización</h4></div>
+                <p>De on-premise o legacy a la nube, modernizando con contenedores y serverless sin frenar la operación.</p>
+                <div class="chips"><span class="chip">Assessment</span><span class="chip">Contenedores</span><span class="chip">Serverless</span></div>
+              </article>
+              <article class="svc" style="--i:2">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-shield"/></svg></div><h4>Ciberseguridad</h4></div>
+                <p>Hardening, detección de amenazas, gestión de identidades y cumplimiento continuo.</p>
+                <div class="chips"><span class="chip">Security Hub</span><span class="chip">GuardDuty</span><span class="chip">WAF</span><span class="chip">IAM</span></div>
+              </article>
+              <article class="svc" style="--i:3">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-layers"/></svg></div><h4>AWS para SAP</h4></div>
+                <p>Migración y operación de SAP en AWS con alta disponibilidad, backups y recuperación ante desastres.</p>
+                <div class="chips"><span class="chip">SAP en AWS</span><span class="chip">HA / DR</span></div>
+              </article>
+              <article class="svc" style="--i:4">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-server"/></svg></div><h4>AWS para VMware</h4></div>
+                <p>Extendé o migrá tu entorno VMware a AWS sin reescribir aplicaciones.</p>
+                <div class="chips"><span class="chip">VMware</span><span class="chip">Rehost</span></div>
+              </article>
+              <article class="svc" style="--i:5">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-compass"/></svg></div><h4>FinOps & costos</h4></div>
+                <p>Visibilidad del gasto, rightsizing, presupuestos y alertas para pagar solo lo que usás.</p>
+                <div class="chips"><span class="chip">Cost Explorer</span><span class="chip">Budgets</span></div>
+              </article>
+            </div>
+          </div>
+          <div class="panel" id="p-devops" role="tabpanel" aria-labelledby="t-devops" hidden>
+            <div class="panel-head">
+              <div>
+                <div class="mod">MÓDULO <b>02</b> // DEVOPS · PLATFORM</div>
+                <h3>Entregas rápidas, seguras y sin miedo</h3>
+                <p>Pipelines automatizados, infraestructura versionada y visibilidad total: cada cambio llega a producción probado y con rollback listo.</p>
+              </div>
+              <div class="viz" aria-hidden="true">
+                <svg viewBox="0 0 260 180" preserveAspectRatio="xMidYMid meet">
+                  <path class="flow" d="M32 90H228" stroke="#2EA7FF" stroke-width="2" fill="none"/>
+                  <g font-family="monospace" font-size="9" fill="rgba(234,240,255,.7)" text-anchor="middle">
+                    <circle cx="32" cy="90" r="11" fill="#0B1E4A" stroke="#2EA7FF" stroke-width="2"/><text x="32" y="122">build</text>
+                    <circle cx="97" cy="90" r="11" fill="#0B1E4A" stroke="#2EA7FF" stroke-width="2"/><text x="97" y="122">test</text>
+                    <circle cx="162" cy="90" r="11" fill="#0B1E4A" stroke="#2EA7FF" stroke-width="2"/><text x="162" y="122">deploy</text>
+                    <circle cx="228" cy="90" r="11" fill="#0B1E4A" stroke="#FFD400" stroke-width="2"/><text x="228" y="122">prod</text>
+                  </g>
+                  <circle class="packet" cx="32" cy="90" r="4.5" fill="#FFD400"/>
+                  <circle class="packet" cx="32" cy="90" r="3.5" fill="#7CC8FF" style="animation-delay:.95s"/>
+                  <circle class="packet" cx="32" cy="90" r="3" fill="#FFD400" style="animation-delay:1.9s"/>
+                  <text x="10" y="40" fill="rgba(234,240,255,.45)" font-family="monospace" font-size="9">$ terraform apply · github-actions (OIDC)</text>
+                  <text x="10" y="170" fill="#FFD400" font-family="monospace" font-size="9">✓ deploy ok · rollback ready</text>
+                </svg>
+              </div>
+            </div>
+            <div class="svc-grid">
+              <article class="svc" style="--i:0">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-loop"/></svg></div><h4>DevOps & CI/CD</h4></div>
+                <p>Pipelines con validaciones, despliegues sin credenciales estáticas y rollback probado.</p>
+                <div class="chips"><span class="chip">GitHub Actions</span><span class="chip">OIDC</span><span class="chip">Blue/Green</span></div>
+              </article>
+              <article class="svc" style="--i:1">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-code"/></svg></div><h4>Infraestructura como Código</h4></div>
+                <p>Toda tu infra en Terraform: reproducible, revisable por PR y sin cambios manuales.</p>
+                <div class="chips"><span class="chip">Terraform</span><span class="chip">Módulos</span><span class="chip">Drift control</span></div>
+              </article>
+              <article class="svc" style="--i:2">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-eye"/></svg></div><h4>Observabilidad</h4></div>
+                <p>Logs, métricas, trazas y alarmas accionables para enterarte antes que tus usuarios.</p>
+                <div class="chips"><span class="chip">CloudWatch</span><span class="chip">Dashboards</span><span class="chip">Alertas</span></div>
+              </article>
+              <article class="svc" style="--i:3">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-plug"/></svg></div><h4>Software & Integraciones</h4></div>
+                <p>APIs, integraciones y automatizaciones serverless para conectar tu ecosistema.</p>
+                <div class="chips"><span class="chip">APIs</span><span class="chip">Serverless</span><span class="chip">Eventos</span></div>
+              </article>
+            </div>
+          </div>
+          <div class="panel" id="p-ia" role="tabpanel" aria-labelledby="t-ia" hidden>
+            <div class="panel-head">
+              <div>
+                <div class="mod">MÓDULO <b>03</b> // AI · AUTOMATION</div>
+                <h3>IA que trabaja por tu negocio</h3>
+                <p>Agentes, asistentes y automatizaciones que eliminan tareas manuales, atienden 24/7 y conectan tus procesos de punta a punta.</p>
+              </div>
+              <div class="viz" aria-hidden="true">
+                <svg viewBox="0 0 260 180" preserveAspectRatio="xMidYMid meet">
+                  <g stroke="rgba(46,167,255,.16)" stroke-width="1" fill="none"><path d="M40 40L110 25"/><path d="M40 40L110 70"/><path d="M40 40L110 115"/><path d="M40 40L110 160"/><path d="M40 90L110 25"/><path d="M40 90L110 70"/><path d="M40 90L110 115"/><path d="M40 90L110 160"/><path d="M40 140L110 25"/><path d="M40 140L110 70"/><path d="M40 140L110 115"/><path d="M40 140L110 160"/><path d="M110 25L180 50"/><path d="M110 25L180 90"/><path d="M110 25L180 130"/><path d="M110 70L180 50"/><path d="M110 70L180 90"/><path d="M110 70L180 130"/><path d="M110 115L180 50"/><path d="M110 115L180 90"/><path d="M110 115L180 130"/><path d="M110 160L180 50"/><path d="M110 160L180 90"/><path d="M110 160L180 130"/><path d="M180 50L235 90"/><path d="M180 90L235 90"/><path d="M180 130L235 90"/></g>
+                  <g stroke="#FFD400" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="synapse" d="M40 40L110 25" style="--nd:0.3s"/><path class="synapse" d="M40 40L110 70" style="--nd:0.6s"/><path class="synapse" d="M40 40L110 115" style="--nd:0.9s"/><path class="synapse" d="M40 40L110 160" style="--nd:1.2s"/><path class="synapse" d="M40 90L110 25" style="--nd:1.5s"/><path class="synapse" d="M40 90L110 70" style="--nd:1.8s"/><path class="synapse" d="M40 90L110 115" style="--nd:0.0s"/><path class="synapse" d="M40 90L110 160" style="--nd:0.3s"/><path class="synapse" d="M40 140L110 25" style="--nd:0.6s"/><path class="synapse" d="M40 140L110 70" style="--nd:0.9s"/><path class="synapse" d="M40 140L110 115" style="--nd:1.2s"/><path class="synapse" d="M40 140L110 160" style="--nd:1.5s"/><path class="synapse" d="M110 25L180 50" style="--nd:1.8s"/><path class="synapse" d="M110 25L180 90" style="--nd:0.0s"/><path class="synapse" d="M110 25L180 130" style="--nd:0.3s"/><path class="synapse" d="M110 70L180 50" style="--nd:0.6s"/><path class="synapse" d="M110 70L180 90" style="--nd:0.9s"/><path class="synapse" d="M110 70L180 130" style="--nd:1.2s"/><path class="synapse" d="M110 115L180 50" style="--nd:1.5s"/><path class="synapse" d="M110 115L180 90" style="--nd:1.8s"/><path class="synapse" d="M110 115L180 130" style="--nd:0.0s"/><path class="synapse" d="M110 160L180 50" style="--nd:0.3s"/><path class="synapse" d="M110 160L180 90" style="--nd:0.6s"/><path class="synapse" d="M110 160L180 130" style="--nd:0.9s"/><path class="synapse" d="M180 50L235 90" style="--nd:1.2s"/><path class="synapse" d="M180 90L235 90" style="--nd:1.5s"/><path class="synapse" d="M180 130L235 90" style="--nd:1.8s"/></g>
+                  <circle class="neuron" cx="40" cy="40" r="5" fill="#2EA7FF" style="--nd:0.0s"/><circle class="neuron" cx="40" cy="90" r="5" fill="#2EA7FF" style="--nd:0.0s"/><circle class="neuron" cx="40" cy="140" r="5" fill="#2EA7FF" style="--nd:0.0s"/><circle class="neuron" cx="110" cy="25" r="5" fill="#FFD400" style="--nd:0.4s"/><circle class="neuron" cx="110" cy="70" r="5" fill="#2EA7FF" style="--nd:0.4s"/><circle class="neuron" cx="110" cy="115" r="5" fill="#2EA7FF" style="--nd:0.4s"/><circle class="neuron" cx="110" cy="160" r="5" fill="#2EA7FF" style="--nd:0.4s"/><circle class="neuron" cx="180" cy="50" r="5" fill="#FFD400" style="--nd:0.8s"/><circle class="neuron" cx="180" cy="90" r="5" fill="#2EA7FF" style="--nd:0.8s"/><circle class="neuron" cx="180" cy="130" r="5" fill="#2EA7FF" style="--nd:0.8s"/><circle class="neuron" cx="235" cy="90" r="7" fill="#FFD400" style="--nd:1.2s"/>
+                </svg>
+              </div>
+            </div>
+            <div class="svc-grid">
+              <article class="svc" style="--i:0">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-spark"/></svg></div><h4>IA agéntica</h4></div>
+                <p>Agentes que ejecutan procesos de punta a punta: entienden, consultan tus sistemas, actúan y escalan a una persona.</p>
+                <div class="chips"><span class="chip">Agentes IA</span><span class="chip">Bedrock</span><span class="chip">Guardrails</span></div>
+              </article>
+              <article class="svc" style="--i:1">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-brain"/></svg></div><h4>IA a la medida</h4></div>
+                <p>Soluciones de IA diseñadas para tu negocio y conectadas a tus propios datos, de forma segura.</p>
+                <div class="chips"><span class="chip">IA generativa</span><span class="chip">RAG</span></div>
+              </article>
+              <article class="svc" style="--i:2">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-chat"/></svg></div><h4>Chatbots y asistentes virtuales</h4></div>
+                <p>Atención automatizada 24/7 en web y WhatsApp, con derivación a una persona.</p>
+                <div class="chips"><span class="chip">WhatsApp</span><span class="chip">Web</span><span class="chip">24/7</span></div>
+              </article>
+              <article class="svc" style="--i:3">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-bolt"/></svg></div><h4>Automatización inteligente</h4></div>
+                <p>RPA, IA y flujos orquestados para eliminar tareas repetitivas y carga manual.</p>
+                <div class="chips"><span class="chip">RPA</span><span class="chip">Documentos</span><span class="chip">Workflows</span></div>
+              </article>
+              <article class="svc" style="--i:4">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-coin"/></svg></div><h4>Automatización y conciliación financiera</h4></div>
+                <p>Conciliaciones bancarias, facturación y cuentas por pagar con extracción inteligente de comprobantes.</p>
+                <div class="chips"><span class="chip">Conciliación</span><span class="chip">Facturación</span></div>
+              </article>
+              <article class="svc" style="--i:5">
+                <div class="svc-top"><div class="icon"><svg><use href="#i-robot"/></svg></div><h4>Robótica de servicio</h4></div>
+                <p>Robots de servicio para atención, recepción y logística interna, integrados a tus sistemas.</p>
+                <div class="chips"><span class="chip">Atención</span><span class="chip">Logística</span></div>
+              </article>
+            </div>
+          </div>
           </div>
         </div>
       </div>
     </section>
-  </div>
 
-  <!-- SERVICES -->
-  <section id="servicios" class="section alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Servicios</div>
-          <h3>Lo que construimos</h3>
+    <!-- QUÉ RESOLVEMOS -->
+    <section id="resolvemos" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Qué resolvemos</div>
+          <h2>¿Te suena alguna de estas situaciones?</h2>
+          <p>Son las señales más comunes de que tu plataforma necesita orden técnico. Todas tienen solución, y casi siempre más rápida de lo que parece.</p>
         </div>
-        <p>
-          Soluciones diseñadas para producción: escalabilidad, seguridad, observabilidad y operación diaria
-          sin sorpresas.
-        </p>
-      </div>
 
-      <div class="grid-3">
-        <div class="service">
-          <h4>Software & Integraciones</h4>
-          <p>APIs, integraciones y automatizaciones para conectar tu ecosistema sin fricción.</p>
-          <div class="meta">
-            <span class="chip">APIs</span><span class="chip">Integraciones</span><span class="chip">Automatización</span>
+        <div class="reveal grid-2">
+          <div class="signal">
+            <h3>Operación y escalabilidad</h3>
+            <ul class="checklist">
+              <li><svg><use href="#i-check"/></svg>El sistema se cae o se pone lento en los picos de uso</li>
+              <li><svg><use href="#i-check"/></svg>No hay alta disponibilidad ni plan ante una falla</li>
+              <li><svg><use href="#i-check"/></svg>Cuando algo falla, nadie sabe bien qué pasó</li>
+            </ul>
+          </div>
+          <div class="signal">
+            <h3>Entregas y calidad</h3>
+            <ul class="checklist">
+              <li><svg><use href="#i-check"/></svg>Los deploys son manuales, lentos y dan miedo</li>
+              <li><svg><use href="#i-check"/></svg>Dev, QA y producción no se parecen entre sí</li>
+              <li><svg><use href="#i-check"/></svg>Las integraciones entre sistemas se rompen seguido</li>
+            </ul>
+          </div>
+          <div class="signal">
+            <h3>Costos y gobierno</h3>
+            <ul class="checklist">
+              <li><svg><use href="#i-check"/></svg>La factura cloud crece y no sabés por qué</li>
+              <li><svg><use href="#i-check"/></svg>Demasiada gente tiene permisos de administrador</li>
+              <li><svg><use href="#i-check"/></svg>La infraestructura creció sin documentación</li>
+            </ul>
+          </div>
+          <div class="signal">
+            <h3>Arquitectura y crecimiento</h3>
+            <ul class="checklist">
+              <li><svg><use href="#i-check"/></svg>El equipo crece, pero la arquitectura no acompaña</li>
+              <li><svg><use href="#i-check"/></svg>Las decisiones técnicas se toman apagando incendios</li>
+              <li><svg><use href="#i-check"/></svg>No hay un roadmap técnico claro</li>
+            </ul>
           </div>
         </div>
 
-        <div class="service">
-          <h4>Cloud Architecture</h4>
-          <p>Arquitecturas en la nube seguras, escalables y optimizadas para costo y performance.</p>
-          <div class="meta">
-            <span class="chip">AWS</span><span class="chip">HA</span><span class="chip">Cost Optimization</span>
-          </div>
-        </div>
-
-        <div class="service">
-          <h4>DevOps & CI/CD</h4>
-          <p>Entrega continua con control: pipelines, despliegues consistentes y entornos confiables.</p>
-          <div class="meta">
-            <span class="chip">CI/CD</span><span class="chip">Pipelines</span><span class="chip">Release</span>
-          </div>
-        </div>
-
-        <div class="service">
-          <h4>Infrastructure as Code</h4>
-          <p>Infra reproducible y versionada para escalar equipos y reducir errores manuales.</p>
-          <div class="meta">
-            <span class="chip">Terraform</span><span class="chip">Versionado</span><span class="chip">Handover</span>
-          </div>
-        </div>
-
-        <div class="service">
-          <h4>Observabilidad & Seguridad</h4>
-          <p>Logging, métricas y trazas para operar con confianza y responder rápido.</p>
-          <div class="meta">
-            <span class="chip">Monitoring</span><span class="chip">Logging</span><span class="chip">Security</span>
-          </div>
-        </div>
-
-        <div class="service">
-          <h4>Consultoría Tecnológica</h4>
-          <p>Diagnóstico, plan accionable y acompañamiento técnico para decisiones críticas.</p>
-          <div class="meta">
-            <span class="chip">Auditoría</span><span class="chip">Roadmap</span><span class="chip">Best Practices</span>
-          </div>
+        <div class="reveal signal-cta">
+          <span>¿Te identificaste con dos o más?</span>
+          <a class="btn small" href="#contacto">Contanos tu caso <svg><use href="#i-arrow"/></svg></a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PROBLEMS -->
-  <section id="problemas" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Problemas que resolvemos</div>
-          <h3>Señales típicas de que necesitás orden técnico</h3>
-        </div>
-        <p>
-          Si alguno de estos puntos te suena familiar, suele haber una oportunidad clara de mejorar
-          estabilidad, velocidad de entrega y control operativo.
-        </p>
-      </div>
-
-      <div class="grid-2">
-        <div class="mini">
-          <h4>Operación & Escalabilidad</h4>
-          <ul>
-            <li>Caídas o degradación en picos de tráfico</li>
-            <li>Sin alta disponibilidad o sin estrategia de resiliencia</li>
-            <li>Observabilidad insuficiente: “no sabemos qué pasó”</li>
-          </ul>
+    <!-- PROCESO -->
+    <section id="proceso" class="section alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Cómo trabajamos</div>
+          <h2>Un proceso claro, sin cajas negras</h2>
+          <p>Sabés en todo momento qué estamos haciendo, por qué y qué recibís al final de cada etapa.</p>
         </div>
 
-        <div class="mini">
-          <h4>Entrega & Calidad</h4>
-          <ul>
-            <li>Deploys manuales con errores y retrabajo</li>
-            <li>Ambientes inconsistentes (dev/qa/prod)</li>
-            <li>Integraciones frágiles entre sistemas críticos</li>
-          </ul>
-        </div>
-
-        <div class="mini">
-          <h4>Costos & Gobierno</h4>
-          <ul>
-            <li>Gasto cloud sin visibilidad y sin límites claros</li>
-            <li>Permisos sin control / falta de buenas prácticas</li>
-            <li>Infra “crecida” sin documentación</li>
-          </ul>
-        </div>
-
-        <div class="mini">
-          <h4>Arquitectura & Crecimiento</h4>
-          <ul>
-            <li>El equipo crece pero la arquitectura no acompaña</li>
-            <li>Decisiones técnicas reactivas (parches)</li>
-            <li>Falta de roadmap técnico y criterios de producción</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CASES -->
-  <section id="casos" class="section alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Experiencia aplicada</div>
-          <h3>Casos reales</h3>
-        </div>
-        <p>
-          Mostramos el tipo de impacto que buscamos: menos riesgo operativo, entregas más predecibles
-          y sistemas más estables.
-        </p>
-      </div>
-
-      <div class="grid-3">
-        <div class="case">
-          <h4>Arquitectura cloud para plataforma transaccional</h4>
-          <p>Diseño en AWS con alta disponibilidad, automatización de despliegues y observabilidad.</p>
-          <div class="results">
-            <span class="metric">+99.9% uptime</span>
-            <span class="metric">Deploys predecibles</span>
-            <span class="metric">Menos incidentes</span>
+        <div class="reveal grid-4 process">
+          <div class="phase">
+            <h3>Diagnóstico</h3>
+            <p>Conversación inicial y revisión de tu stack, costos, seguridad y forma de desplegar.</p>
+            <div class="out">Recibís: <b>informe de hallazgos</b></div>
           </div>
-        </div>
-
-        <div class="case">
-          <h4>Automatización DevOps para equipo en crecimiento</h4>
-          <p>Implementación de CI/CD e infraestructura como código para entornos consistentes.</p>
-          <div class="results">
-            <span class="metric">Menos retrabajo</span>
-            <span class="metric">Infra reproducible</span>
-            <span class="metric">Entrega más rápida</span>
+          <div class="phase">
+            <h3>Plan</h3>
+            <p>Arquitectura objetivo, prioridades por impacto y riesgo, y una estimación cerrada.</p>
+            <div class="out">Recibís: <b>roadmap y propuesta</b></div>
           </div>
-        </div>
-
-        <div class="case">
-          <h4>Optimización de costos & observabilidad</h4>
-          <p>Visibilidad de consumo, alertas y hardening de operación para control y trazabilidad.</p>
-          <div class="results">
-            <span class="metric">Costos controlados</span>
-            <span class="metric">Alertas accionables</span>
-            <span class="metric">Trazabilidad</span>
+          <div class="phase">
+            <h3>Implementación</h3>
+            <p>Construcción iterativa con IaC y CI/CD, con avances visibles y revisables cada semana.</p>
+            <div class="out">Recibís: <b>infra y pipelines en tu repo</b></div>
+          </div>
+          <div class="phase">
+            <h3>Handover</h3>
+            <p>Documentación, runbooks y capacitación para que tu equipo opere sin depender de nosotros.</p>
+            <div class="out">Recibís: <b>docs + soporte opcional</b></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ABOUT -->
-  <section id="sobre" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Sobre</div>
-          <h3>Por qué Zviazok</h3>
+    <!-- CASOS -->
+    <!-- TODO: validar cada métrica con un dato real y publicable, y tener autorización del cliente
+         antes de nombrarlo. Si un caso viene de un trabajo en relación de dependencia, presentalo
+         como experiencia profesional y anonimizado, nunca como cliente de Zviazok. -->
+    <section id="casos" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Casos</div>
+          <h2>Experiencia aplicada</h2>
+          <p>Algunos proyectos, anonimizados por confidencialidad. Si te interesa uno en particular, te contamos los detalles en una llamada.</p>
         </div>
-        <p>
-          <b>Zviazok</b> significa <b>conexión</b>. Nuestro trabajo es ser el puente entre la necesidad del negocio
-          y la ejecución técnica, con criterio de producción.
-        </p>
+
+        <div class="grid-3 reveal">
+          <article class="case">
+            <span class="tag">Sector financiero · Centroamérica</span>
+            <h3>Plataforma transaccional en AWS con alta disponibilidad</h3>
+            <dl>
+              <div><dt>Desafío</dt><dd>Despliegues manuales y poca visibilidad sobre una plataforma crítica.</dd></div>
+              <div><dt>Qué hicimos</dt><dd>Arquitectura multi-AZ, pipelines con OIDC, IaC y alarmas por servicio.</dd></div>
+            </dl>
+            <div class="results">
+              <span class="metric">99.9% disponibilidad</span>
+              <span class="metric">Deploys automatizados</span>
+            </div>
+          </article>
+
+          <article class="case">
+            <span class="tag">Sector público · Latinoamérica</span>
+            <h3>Ambientes consistentes para un equipo en crecimiento</h3>
+            <dl>
+              <div><dt>Desafío</dt><dd>Dev, QA y producción armados a mano y distintos entre sí.</dd></div>
+              <div><dt>Qué hicimos</dt><dd>Separación multi-cuenta, módulos Terraform reutilizables y CI/CD por ambiente.</dd></div>
+            </dl>
+            <div class="results">
+              <span class="metric">Infra 100% en código</span>
+              <span class="metric">Menos retrabajo</span>
+            </div>
+          </article>
+
+          <article class="case">
+            <span class="tag">Industria · Misiones, AR</span>
+            <h3>Presencia digital para empresa de perforación y voladura</h3>
+            <dl>
+              <div><dt>Desafío</dt><dd>Sin canal digital para recibir consultas de servicios.</dd></div>
+              <div><dt>Qué hicimos</dt><dd>Sitio institucional rápido y responsive, con contacto directo por WhatsApp por servicio.</dd></div>
+            </dl>
+            <div class="results">
+              <span class="metric">Sitio en producción</span>
+              <span class="metric">Contacto en 1 clic</span>
+            </div>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="grid-2">
-        <div class="mini">
-          <h4>Cómo entregamos</h4>
-          <ul>
-            <li>Documentación clara</li>
-            <li>Infra y pipelines versionados</li>
-            <li>Buenas prácticas y seguridad</li>
-            <li>Handover para tu equipo</li>
-          </ul>
+    <!-- SOBRE -->
+    <section id="sobre" class="section alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Sobre Zviazok</div>
+          <h2>Zviazok significa <em class="grad">conexión</em></h2>
+          <p>Somos el puente entre lo que tu negocio necesita y cómo se ejecuta técnicamente. Trabajás directo con quien diseña y construye, sin intermediarios.</p>
         </div>
 
-        <div class="mini">
-          <h4>Stack (referencia)</h4>
-          <p>Herramientas típicas según el caso:</p>
-          <div class="pills" style="margin-top:12px">
-            <span class="pill">AWS</span>
-            <span class="pill">Terraform</span>
-            <span class="pill">CI/CD</span>
-            <span class="pill">Docker</span>
-            <span class="pill">Observability</span>
-            <span class="pill">Security</span>
+        <div class="grid-3">
+          <div class="signal">
+            <h3>Cómo entregamos</h3>
+            <ul class="checklist">
+              <li><svg><use href="#i-check"/></svg>Todo versionado en tu repositorio, no en el nuestro</li>
+              <li><svg><use href="#i-check"/></svg>Seguridad por defecto y mínimo privilegio</li>
+              <li><svg><use href="#i-check"/></svg>Documentación y runbooks claros</li>
+              <li><svg><use href="#i-check"/></svg>Handover real para tu equipo</li>
+            </ul>
+          </div>
+          <div class="signal">
+            <h3>Nuestros principios</h3>
+            <ul class="checklist">
+              <li><svg><use href="#i-check"/></svg>Infraestructura simple, operable y sin dependencias innecesarias</li>
+              <li><svg><use href="#i-check"/></svg>Decisiones explicadas: sabés el porqué de cada elección</li>
+              <li><svg><use href="#i-check"/></svg>Costos visibles desde el primer día</li>
+              <li><svg><use href="#i-check"/></svg>Buenas prácticas de AWS Well-Architected</li>
+            </ul>
+          </div>
+          <div class="signal">
+            <h3>Stack habitual</h3>
+            <p class="muted" style="margin:0;font-size:14px">Elegimos según el caso, no por moda.</p>
+            <div class="stack">
+              <span class="chip">AWS</span><span class="chip">Terraform</span><span class="chip">GitHub Actions</span>
+              <span class="chip">Docker</span><span class="chip">ECS / EKS</span><span class="chip">Lambda</span>
+              <span class="chip">CloudWatch</span><span class="chip">Python</span><span class="chip">Node.js</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section id="contacto" class="section alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Contacto</div>
-          <h3>¿Tenés un desafío técnico concreto?</h3>
-        </div>
-        <p>
-          Contanos el contexto (qué querés lograr, plazos, stack actual) y te respondemos con un plan claro.
-        </p>
-      </div>
+    <!-- CONTACTO -->
+    <section id="contacto" class="section">
+      <div class="container">
+        <div class="reveal card contact">
+          <div class="left"><div class="inner">
+            <div class="kicker">Contacto</div>
+            <h2>¿Tenés un desafío técnico concreto?</h2>
+            <p class="sub" style="font-size:16px">
+              Contanos sobre tu empresa y qué necesitás. Te respondemos con una propuesta de próximos pasos
+              y, si querés, agendamos una reunión de diagnóstico sin cargo.
+            </p>
 
-      <div class="card contact-card">
-        <div class="left">
-          <h4 style="margin:0 0 10px; font-size:18px">Hablemos</h4>
-          <p class="sub" style="margin:0 0 16px">
-            Un primer contacto breve para entender el problema y proponer el camino más efectivo.
-          </p>
-          <div class="cta" style="margin-top:0">
-            <a class="btn primary" href="https://wa.me/5493764236493" target="_blank" rel="noreferrer">WhatsApp</a>
-            <a class="btn" href="mailto:zviazoksolutions@gmail.com">Email</a>
+            <ol class="steps">
+              <li><span class="n">01</span><div><b>Completás el formulario</b>Tu empresa, la solución que buscás y el contexto.</div></li>
+              <li><span class="n">02</span><div><b>Te respondemos</b>Respuesta en menos de 24 h hábiles.</div></li>
+              <li><span class="n">03</span><div><b>Agendamos la reunión</b>Elegís día y horario directamente en nuestra agenda.</div></li>
+            </ol>
+
+            <div class="alt-contact">
+              <p>¿Preferís escribirnos directamente?</p>
+              <div class="cta" style="margin-top:0">
+                <a class="btn" href="mailto:zviazoksolutions@gmail.com?subject=Consulta%20desde%20la%20web"><svg><use href="#i-mail"/></svg> zviazoksolutions@gmail.com</a>
+              </div>
+              <div class="contact-meta">
+                <span><svg><use href="#i-check"/></svg>Respuesta en menos de 24 h hábiles</span>
+              </div>
+            </div>
+          </div></div>
+
+          <div class="right">
+            <!-- Envío: FormSubmit reenvía cada consulta al email de Zviazok.
+                 La primera vez llega un mail de activación a esa casilla: hay que confirmarlo. -->
+            <form class="form" id="lead-form" novalidate>
+              <input type="hidden" name="_subject" value="Nueva consulta desde la web · Zviazok">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_captcha" value="false">
+              <div class="hp" aria-hidden="true"><label>No completar <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="f-nombre">Nombre y apellido</label>
+                  <input class="input" id="f-nombre" name="nombre" autocomplete="name" required maxlength="120">
+                  <span class="err">Ingresá tu nombre.</span>
+                </div>
+                <div class="field">
+                  <label for="f-empresa">Empresa</label>
+                  <input class="input" id="f-empresa" name="empresa" autocomplete="organization" required maxlength="120">
+                  <span class="err">Ingresá el nombre de la empresa.</span>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="f-email">Email corporativo</label>
+                  <input class="input" id="f-email" name="email" type="email" autocomplete="email" required maxlength="160">
+                  <span class="err">Ingresá un email válido.</span>
+                </div>
+                <div class="field">
+                  <label for="f-tel">Teléfono <small>(opcional)</small></label>
+                  <input class="input" id="f-tel" name="telefono" type="tel" autocomplete="tel" maxlength="40">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-desc">¿A qué se dedica tu empresa? <small>(breve)</small></label>
+                <textarea class="input" id="f-desc" name="descripcion_empresa" rows="2" required maxlength="600" placeholder="Ej.: Cooperativa financiera con 40 sucursales y una app de autogestión para socios."></textarea>
+                <span class="err">Contanos brevemente a qué se dedica tu empresa.</span>
+              </div>
+
+              <fieldset class="field" id="f-sol">
+                <legend>¿Qué solución necesitás? <small>(podés elegir varias)</small></legend>
+                <div class="opt-group"><span class="g">CLOUD, MODERNIZACIÓN Y SEGURIDAD</span><div class="opts"><label class="opt"><input type="checkbox" name="solucion" value="Arquitectura Cloud en AWS"><span>Arquitectura Cloud en AWS</span></label><label class="opt"><input type="checkbox" name="solucion" value="Migración y modernización"><span>Migración y modernización</span></label><label class="opt"><input type="checkbox" name="solucion" value="Ciberseguridad"><span>Ciberseguridad</span></label><label class="opt"><input type="checkbox" name="solucion" value="AWS para SAP"><span>AWS para SAP</span></label><label class="opt"><input type="checkbox" name="solucion" value="AWS para VMware"><span>AWS para VMware</span></label><label class="opt"><input type="checkbox" name="solucion" value="FinOps y costos"><span>FinOps y costos</span></label></div></div>
+                <div class="opt-group"><span class="g">DEVOPS Y PLATAFORMA</span><div class="opts"><label class="opt"><input type="checkbox" name="solucion" value="DevOps y CI/CD"><span>DevOps y CI/CD</span></label><label class="opt"><input type="checkbox" name="solucion" value="Infraestructura como Código"><span>Infraestructura como Código</span></label><label class="opt"><input type="checkbox" name="solucion" value="Observabilidad"><span>Observabilidad</span></label><label class="opt"><input type="checkbox" name="solucion" value="Software e Integraciones"><span>Software e Integraciones</span></label></div></div>
+                <div class="opt-group"><span class="g">IA Y AUTOMATIZACIÓN</span><div class="opts"><label class="opt"><input type="checkbox" name="solucion" value="IA agéntica"><span>IA agéntica</span></label><label class="opt"><input type="checkbox" name="solucion" value="IA a la medida"><span>IA a la medida</span></label><label class="opt"><input type="checkbox" name="solucion" value="Chatbots y asistentes virtuales"><span>Chatbots y asistentes virtuales</span></label><label class="opt"><input type="checkbox" name="solucion" value="Automatización inteligente"><span>Automatización inteligente</span></label><label class="opt"><input type="checkbox" name="solucion" value="Automatización y conciliación financiera"><span>Automatización y conciliación financiera</span></label><label class="opt"><input type="checkbox" name="solucion" value="Robótica de servicio"><span>Robótica de servicio</span></label></div></div>
+                <div class="opt-group"><span class="g">OTRO</span><div class="opts"><label class="opt"><input type="checkbox" name="solucion" value="Todavía no lo sé, necesito un diagnóstico"><span>Todavía no lo sé, necesito un diagnóstico</span></label></div></div>
+                <span class="err">Elegí al menos una opción.</span>
+              </fieldset>
+
+              <div class="row">
+                <div class="field">
+                  <label for="f-plazo">Plazo estimado</label>
+                  <select class="input" id="f-plazo" name="plazo">
+                    <option>Lo antes posible</option>
+                    <option>En 1 a 3 meses</option>
+                    <option>En 3 a 6 meses</option>
+                    <option>Estoy explorando opciones</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-agenda">¿Querés agendar una reunión?</label>
+                  <select class="input" id="f-agenda" name="quiere_reunion">
+                    <option>Sí, quiero agendar</option>
+                    <option>Primero prefiero una respuesta por email</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-detalle">Contanos el desafío <small>(opcional)</small></label>
+                <textarea class="input" id="f-detalle" name="detalle" rows="3" maxlength="2000" placeholder="Qué querés lograr, stack actual, qué te preocupa hoy (caídas, costos, seguridad, tareas manuales...)."></textarea>
+              </div>
+
+              <p class="consent">Usamos estos datos solo para responder tu consulta. No los compartimos con terceros.</p>
+              <button class="btn primary" type="submit"><span class="spinner"></span><span class="lbl">Enviar consulta</span> <svg><use href="#i-arrow"/></svg></button>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="success" id="lead-ok" tabindex="-1">
+              <div class="ok"><svg><use href="#i-check"/></svg></div>
+              <h3>¡Recibimos tu consulta!</h3>
+              <p class="js-ok-text">Te respondemos en menos de 24 h hábiles. Si querés adelantarte, ya podés elegir día y horario para la reunión de diagnóstico.</p>
+              <a class="btn primary js-booking" href="#" target="_blank" rel="noopener noreferrer"><svg><use href="#i-pin"/></svg> Agendar reunión</a>
+            </div>
           </div>
-          <div style="margin-top:12px" class="tiny muted">
-            Posadas, Misiones · Atención remota
-          </div>
-        </div>
-
-        <div class="right">
-          <div class="kicker">Qué enviar</div>
-          <ul style="margin:12px 0 0; padding-left:18px; color:rgba(154,164,178,.96); font-size:13px; line-height:1.6">
-            <li>Objetivo (qué querés lograr)</li>
-            <li>Stack actual (si aplica)</li>
-            <li>Plazo y prioridad</li>
-            <li>Dolor principal (errores, costos, caídas, delivery)</li>
-          </ul>
-          <span class="pill">Connecting systems. Empowering business.</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- FOOTER -->
   <div class="container">
     <footer>
       <div class="footer-row">
         <div>
           <strong>Zviazok Solutions</strong><br>
-          <span class="muted">Software & Cloud Consulting</span>
+          <span>Software &amp; Cloud Consulting</span>
           <div class="footer-slogan">Connecting systems. Empowering business.</div>
         </div>
-        <div class="muted">
-          © <span id="year"></span> · Todos los derechos reservados
+        <div class="footer-links">
+          <a href="#soluciones">Soluciones</a>
+          <a href="#casos">Casos</a>
+          <a href="#contacto">Contacto</a>
+          <!-- TODO: agregar LinkedIn de la empresa -->
         </div>
+        <div>© <span id="year"></span> Zviazok Solutions</div>
       </div>
     </footer>
   </div>
 
+
   <script>
+    // Año del footer
     document.getElementById("year").textContent = new Date().getFullYear();
+
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Nav más sólido al scrollear
+    const nav = document.querySelector(".nav");
+    addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 20), {passive:true});
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    }), {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    // Escalonado dentro de las grillas
+    document.querySelectorAll(".grid-3, .grid-4, .grid-2").forEach(g =>
+      [...g.children].forEach((c,i) => { c.classList.add("reveal"); c.style.setProperty("--rd", (i%6)*0.07 + "s"); io.observe(c); }));
+
+    // Brillo que sigue al cursor en tarjetas
+    document.querySelectorAll(".tile, .case").forEach(el => el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      el.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }));
+
+    // Pipeline que "se ejecuta" al entrar
+    (function(){
+      const steps = [...document.querySelectorAll("#pipe .step")];
+      const prog = document.getElementById("prog");
+      if (reduce){ steps.forEach(s => s.classList.add("done")); prog.style.width = "100%"; return; }
+      steps.forEach(s => s.classList.add("pending"));
+      let i = 0;
+      const next = () => {
+        if (i > 0){ steps[i-1].classList.remove("running"); steps[i-1].classList.add("done"); }
+        prog.style.width = (i / steps.length * 100) + "%";
+        if (i === steps.length) return;
+        steps[i].classList.remove("pending"); steps[i].classList.add("running");
+        i++; setTimeout(next, 650);
+      };
+      setTimeout(next, 1100);
+    })();
+
+    // Red de nodos (Zviazok = conexión): azul y amarillo como el logo
+    (function(){
+      const cv = document.getElementById("net"), ctx = cv.getContext("2d");
+      const host = cv.parentElement;
+      let W, H, dpr, nodes = [], running = true, mouse = {x:-9999, y:-9999};
+      const COLORS = ["46,167,255", "255,212,0", "124,200,255"];
+      function resize(){
+        dpr = Math.min(devicePixelRatio || 1, 2);
+        W = host.clientWidth; H = host.clientHeight;
+        cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+        const n = Math.round(Math.min(110, Math.max(36, W * H / 14000)));
+        nodes = Array.from({length:n}, () => ({
+          x: Math.random()*W, y: Math.random()*H,
+          vx: (Math.random()-.5)*.35, vy: (Math.random()-.5)*.35,
+          r: Math.random()*1.8 + .8,
+          c: Math.random() < .68 ? COLORS[0] : (Math.random() < .6 ? COLORS[1] : COLORS[2]),
+          p: Math.random()*Math.PI*2
+        }));
+      }
+      function draw(t){
+        ctx.clearRect(0,0,W,H);
+        const LINK = Math.min(150, W/7);
+        for (const a of nodes){
+          if (!reduce){ a.x += a.vx; a.y += a.vy; }
+          if (a.x < 0 || a.x > W) a.vx *= -1;
+          if (a.y < 0 || a.y > H) a.vy *= -1;
+          // leve atracción al cursor
+          const dx = mouse.x - a.x, dy = mouse.y - a.y, dm = Math.hypot(dx,dy);
+          if (dm < 180 && !reduce){ a.x += dx*0.004; a.y += dy*0.004; }
+        }
+        for (let i=0;i<nodes.length;i++){
+          const a = nodes[i];
+          for (let j=i+1;j<nodes.length;j++){
+            const b = nodes[j], d = Math.hypot(a.x-b.x, a.y-b.y);
+            if (d < LINK){
+              const al = (1 - d/LINK) * .35;
+              const g = ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+              g.addColorStop(0, `rgba(${a.c},${al})`); g.addColorStop(1, `rgba(${b.c},${al})`);
+              ctx.strokeStyle = g; ctx.lineWidth = .8;
+              ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+            }
+          }
+          const dm = Math.hypot(mouse.x-a.x, mouse.y-a.y);
+          if (dm < 170){
+            ctx.strokeStyle = `rgba(255,212,0,${(1-dm/170)*.5})`; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke();
+          }
+        }
+        for (const a of nodes){
+          const tw = .65 + Math.sin(t/700 + a.p)*.35;
+          ctx.fillStyle = `rgba(${a.c},${tw})`;
+          ctx.shadowColor = `rgba(${a.c},.9)`; ctx.shadowBlur = 8;
+          ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,Math.PI*2); ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+        if (running && !reduce) requestAnimationFrame(draw);
+      }
+      resize(); requestAnimationFrame(draw);
+      let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
+      host.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+      host.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+      // Pausa cuando el hero no está visible o la pestaña está oculta (ahorra CPU/batería)
+      const start = () => { if (!running && !reduce){ running = true; requestAnimationFrame(draw); } };
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) start(); else running = false; }).observe(host);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) running = false; else start(); });
+    })();
+
+
+    // Consola de soluciones: tabs accesibles + rotación automática hasta que el usuario interactúa
+    (function(){
+      const tabs = [...document.querySelectorAll(".rail .tab")];
+      const panels = tabs.map(t => document.getElementById(t.getAttribute("aria-controls")));
+      const consoleEl = document.querySelector(".console");
+      let cur = 0, timer = null, auto = !reduce && matchMedia("(min-width: 861px)").matches, t0 = 0, raf;
+      const DUR = 8000;
+      function select(i, focus){
+        tabs.forEach((t,k) => {
+          const on = k === i;
+          t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+          t.querySelector(".bar i").style.width = "0";
+          panels[k].hidden = !on; panels[k].classList.toggle("show", on);
+        });
+        cur = i; if (focus) tabs[i].focus();
+        // reinicia la animación de entrada de las tarjetas
+        panels[i].querySelectorAll(".svc").forEach(c => { c.style.animation = "none"; c.offsetHeight; c.style.animation = ""; });
+        t0 = performance.now();
+      }
+      function tick(now){
+        if (!auto) return;
+        const p = Math.min(1, (now - t0) / DUR);
+        tabs[cur].querySelector(".bar i").style.width = (p*100) + "%";
+        if (p >= 1) select((cur + 1) % tabs.length);
+        raf = requestAnimationFrame(tick);
+      }
+      function stopAuto(){ auto = false; cancelAnimationFrame(raf); tabs.forEach(t => t.querySelector(".bar i").style.width = "100%"); }
+      tabs.forEach((t,i) => {
+        t.addEventListener("click", () => { stopAuto(); select(i); });
+        t.addEventListener("keydown", e => {
+          const k = {ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1}[e.key];
+          if (k){ e.preventDefault(); stopAuto(); select((cur + k + tabs.length) % tabs.length, true); }
+        });
+      });
+      consoleEl.addEventListener("pointerenter", () => { if (auto){ cancelAnimationFrame(raf); } });
+      consoleEl.addEventListener("pointerleave", () => { if (auto){ t0 = performance.now() - parseFloat(tabs[cur].querySelector(".bar i").style.width || 0)/100*DUR; raf = requestAnimationFrame(tick); } });
+      // arranca la rotación cuando la consola entra en pantalla
+      new IntersectionObserver(([e], o) => { if (e.isIntersecting){ o.disconnect(); select(0); if (auto) raf = requestAnimationFrame(tick); else stopAuto(); } }, {threshold:.3}).observe(consoleEl);
+      document.querySelectorAll(".svc").forEach(el => el.addEventListener("pointermove", e => {
+        const r = el.getBoundingClientRect(); el.style.setProperty("--mx", (e.clientX-r.left)+"px"); el.style.setProperty("--my", (e.clientY-r.top)+"px");
+      }));
+    })();
+
+
+    // ===== Formulario de contacto =====
+    // Destino de las consultas y link de agenda (Google Calendar: "Agenda de citas" > compartir > link de la página de reservas)
+    const LEAD_EMAIL  = "zviazoksolutions@gmail.com";
+    const BOOKING_URL = ""; // TODO: pegar acá el link de la página de reservas, ej. https://calendar.app.google/XXXX
+
+    (function(){
+      const form = document.getElementById("lead-form"), ok = document.getElementById("lead-ok");
+      const status = form.querySelector(".form-status"), btn = form.querySelector('button[type="submit"]');
+      const solSet = document.getElementById("f-sol");
+
+      document.querySelectorAll(".js-booking").forEach(a => {
+        if (BOOKING_URL) a.href = BOOKING_URL; else a.style.display = "none";
+      });
+      if (!BOOKING_URL) document.querySelector(".js-ok-text").textContent =
+        "Te respondemos en menos de 24 h hábiles para coordinar la reunión de diagnóstico.";
+
+      function setErr(el, bad){
+        const wrap = el.closest(".field"); const e = wrap && wrap.querySelector(".err");
+        el.classList && el.classList.toggle("invalid", bad); if (e) e.classList.toggle("show", bad);
+      }
+      function validate(){
+        let first = null;
+        form.querySelectorAll("[required]").forEach(el => {
+          const bad = !el.value.trim() || (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()));
+          setErr(el, bad); if (bad && !first) first = el;
+        });
+        const anySol = !!form.querySelector('input[name="solucion"]:checked');
+        solSet.querySelector(".err").classList.toggle("show", !anySol);
+        if (!anySol && !first) first = solSet.querySelector("input");
+        if (first) first.focus();
+        return !first;
+      }
+      form.querySelectorAll("[required]").forEach(el => el.addEventListener("input", () => setErr(el, false)));
+
+      form.addEventListener("submit", async e => {
+        e.preventDefault(); status.textContent = ""; status.className = "form-status";
+        if (!validate()) return;
+        if (form._honey.value) return; // bot
+
+        const fd = new FormData(form);
+        const data = {};
+        for (const [k,v] of fd.entries()) if (k !== "solucion") data[k] = v;
+        data.soluciones = fd.getAll("solucion").join(", ");
+        data._replyto = data.email;
+
+        btn.disabled = true; form.classList.add("sending"); form.querySelector(".lbl").textContent = "Enviando…";
+        try{
+          const r = await fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, {
+            method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"}, body:JSON.stringify(data)
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || String(j.success) === "false") throw new Error(j.message || "error");
+          form.style.display = "none"; ok.classList.add("show"); ok.focus();
+        }catch(err){
+          // Plan B: abrir el cliente de mail con la consulta ya armada
+          const body = Object.entries(data).filter(([k]) => !k.startsWith("_")).map(([k,v]) => k + ": " + v).join("\n");
+          status.className = "form-status error";
+          status.innerHTML = 'No pudimos enviar el formulario. <a href="mailto:' + LEAD_EMAIL + '?subject=' + encodeURIComponent("Consulta desde la web") + '&body=' + encodeURIComponent(body) + '" style="text-decoration:underline">Enviala por email</a>.';
+        }finally{
+          btn.disabled = false; form.classList.remove("sending"); form.querySelector(".lbl").textContent = "Enviar consulta";
+        }
+      });
+    })();
+
+    // Menú mobile
+    const burger = document.getElementById("burger");
+    const menu = document.getElementById("menu");
+    burger.addEventListener("click", () => {
+      const open = menu.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open);
+      burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    });
+    menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      menu.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    }));
   </script>
 </body>
 </html>
